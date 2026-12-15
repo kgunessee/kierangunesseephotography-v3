@@ -1,0 +1,126 @@
+export const photographsQuery = `
+  *[_type == "photograph" && defined(image.asset)]
+  | order(order asc, _createdAt desc) {
+    _id,
+    title,
+    slug,
+    alt,
+    description,
+    location,
+    locationUrl,
+    country,
+    dateTaken,
+    featured,
+    showExif,
+    order,
+    tags,
+    manualExif,
+
+    collections[]-> {
+      _id,
+      title,
+      slug
+    },
+
+    image {
+      crop,
+      hotspot,
+      asset-> {
+        _id,
+        url,
+        metadata {
+          dimensions,
+          lqip,
+          exif
+        }
+      }
+    }
+  }
+`;
+
+export const collectionsQuery = `
+  *[_type == "collection"]
+  | order(order asc, title asc) {
+    _id,
+    title,
+    slug,
+    description,
+    featured,
+    order,
+
+    coverImage-> {
+      _id,
+      title,
+      alt,
+      image {
+        crop,
+        hotspot,
+        asset-> {
+          _id,
+          url,
+          metadata {
+            dimensions,
+            lqip
+          }
+        }
+      }
+    }
+  }
+`;
+
+export const collectionBySlugQuery = `
+  *[
+    _type == "collection" &&
+    slug.current == $slug
+  ][0] {
+    _id,
+    title,
+    slug,
+    description,
+    featured
+  }
+`;
+
+export const photographsByCollectionQuery = `
+  *[
+    _type == "photograph" &&
+    defined(image.asset) &&
+    $collectionId in collections[]._ref
+  ]
+  | order(order asc, _createdAt desc) {
+    _id,
+    title,
+    slug,
+    alt,
+    description,
+    location,
+    locationUrl,
+    country,
+    dateTaken,
+    featured,
+    showExif,
+    order,
+    tags,
+    manualExif,
+
+    collections[]-> {
+      _id,
+      title,
+      slug
+    },
+
+    image {
+      crop,
+      hotspot,
+      asset-> {
+        _id,
+        url,
+        metadata {
+          dimensions,
+          lqip,
+          exif
+        }
+      }
+    }
+  }
+`;

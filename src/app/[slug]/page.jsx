@@ -1,0 +1,68 @@
+import { client } from "@/sanity/lib/client";
+import {
+  collectionBySlugQuery,
+  photographsByCollectionQuery,
+} from "@/sanity/lib/queries";
+import Fancybox from "@/app/components/Fancybox";
+import { fullSizeImageUrl } from "@/sanity/lib/image";
+import { Image } from "next-sanity/image";
+import { notFound } from "next/navigation";
+
+export const dynamic = "force-dynamic";
+
+export default async function CollectionPage({ params }) {
+  const { slug } = await params;
+
+  const collection = await client.fetch(collectionBySlugQuery, { slug });
+
+  if (!collection) {
+    notFound();
+  }
+
+  const photos = await client.fetch(photographsByCollectionQuery, {
+    collectionId: collection._id,
+  });
+
+  return (
+    <main className={"px-40"}>
+      <h1>{collection.title}</h1>
+      <p>{collection.description}</p>
+
+      <Fancybox>
+        <div className={"flex"}>
+          {photos.map((photo) => (
+            <a
+              href={fullSizeImageUrl(photo.image)}
+              data-fancybox="gallery"
+              key={photo._id}
+              className="group relative aspect-square"
+            >
+              <Image
+                src={photo.image.asset.url}
+                alt={photo.alt || photo.title}
+                width={300}
+                height={300}
+                sizes="(max-width: 768px) 50vw, 25vw"
+                className="object-cover"
+                placeholder={photo.image.asset.metadata.lqip ? "blur" : "empty"}
+                blurDataURL={photo.image.asset.metadata.lqip}
+              />
+              <div
+                className={
+                  "absolute top-0 left-0 h-full w-full bg-linear-15 from-black/40 to-transparent to-60% opacity-0 duration-200 group-hover:opacity-100"
+                }
+              ></div>
+              <h3
+                className={
+                  "absolute bottom-2 left-2 translate-y-2 opacity-0 duration-200 group-hover:translate-y-0 group-hover:opacity-100"
+                }
+              >
+                {photo.title}
+              </h3>
+            </a>
+          ))}
+        </div>
+      </Fancybox>
+    </main>
+  );
+}
