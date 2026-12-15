@@ -1,20 +1,62 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { Fancybox as NativeFancybox } from "@fancyapps/ui/dist/fancybox/";
+import { useEffect, useRef, useState } from "react";
 
+import { Fancybox as NativeFancybox } from "@fancyapps/ui/dist/fancybox/";
+import PhotoInfoModal from "@/app/components/PhotoModal";
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
 
 export default function Fancybox({ children }) {
   const containerRef = useRef(null);
-
+  const [selectedPhoto, setSelectedPhoto] = useState(null);
   useEffect(() => {
     const container = containerRef.current;
 
     if (!container) return;
 
     NativeFancybox.bind(container, "[data-fancybox]", {
-      // Custom options will go here later
+      Carousel: {
+        Toolbar: {
+          items: {
+            info: {
+              tpl: `
+                <button
+                  type="button"
+                  class="f-button"
+                  title="Photograph information"
+                  aria-label="Photograph information"
+                >
+                  <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 11v6"/>
+                    <path d="M12 7h.01"/>
+                  </svg>
+                </button>
+              `,
+
+              click: () => {
+                const slide = NativeFancybox.getSlide();
+
+                const element = slide?.triggerEl?.closest("[data-photo]");
+
+                const rawData = element?.getAttribute("data-photo");
+
+                if (!rawData) return;
+
+                const photo = JSON.parse(rawData);
+
+                setSelectedPhoto(photo);
+              },
+            },
+          },
+
+          display: {
+            left: ["counter"],
+            middle: [],
+            right: ["info", "toggle1to1", "thumbs", "close"],
+          },
+        },
+      },
     });
 
     return () => {
@@ -22,5 +64,14 @@ export default function Fancybox({ children }) {
     };
   }, []);
 
-  return <div ref={containerRef}>{children}</div>;
+  return (
+    <>
+      <div ref={containerRef}>{children}</div>
+
+      <PhotoInfoModal
+        photo={selectedPhoto}
+        onClose={() => setSelectedPhoto(null)}
+      />
+    </>
+  );
 }
