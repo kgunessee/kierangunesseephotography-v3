@@ -25,6 +25,11 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
-.fancybox__container .f-panzoom__content {
-  border: 40px solid white;
+body.image-border-active .gallery-image {
+  border: 5px solid white;
+}
+
+/* Fancybox images */
+body.image-border-active .fancybox__container .f-panzoom__content {
+  border: 15px solid white;
 }

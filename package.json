@@ -10,7 +10,9 @@
   },
   "dependencies": {
     "@fancyapps/ui": "^6.1.15",
+    "@sanity/icons": "^5.4.1",
     "@sanity/image-url": "^2.2.0",
+    "@sanity/ui": "^4.4.16",
     "@sanity/vision": "^5.31.2",
     "next": "16.5.1",
     "next-sanity": "^13.5.2",

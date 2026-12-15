@@ -1,23 +1,43 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Button from "@/app/components/Button";
 import Link from "next/link";
 import DropdownItem from "@/app/components/DropdownItem";
 
 export default function Navbar() {
+  const [border, setBorder] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
-  const toggleDropdown = () => {
-    // setDropdownOpen((prev) => !prev);
-    document.querySelector(".dropdown-menu").classList.toggle("hidden");
+  const handleBorder = () => {
+    setBorder((prev) => !prev);
   };
 
-  document.addEventListener("click", (event) => {
-    if (!event.target.closest(".dropdown-container")) {
-      document.querySelector(".dropdown-menu").classList.add("hidden");
-    }
-  });
+  useEffect(() => {
+    document.body.classList.toggle("image-border-active", border);
+
+    return () => {
+      document.body.classList.remove("image-border-active");
+    };
+  }, [border]);
+
+  const toggleDropdown = () => {
+    setDropdownOpen((prev) => !prev);
+  };
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (!event.target.closest(".dropdown-container")) {
+        setDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("click", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("click", handleClickOutside);
+    };
+  }, []);
 
   return (
     <nav className="flex items-center justify-between bg-black p-6 px-40 text-white">
@@ -25,6 +45,9 @@ export default function Navbar() {
         Kieran Gunessee Photography
       </Link>
       <div className="flex w-fit items-center gap-6">
+        <button onClick={handleBorder}>
+          {border ? "Border On" : "Border Off"}
+        </button>
         <Button page={"/equipment"}>Equipment</Button>
         <div className={"dropdown-container relative"}>
           <button
@@ -37,16 +60,18 @@ export default function Navbar() {
           </button>
 
           <div
-            className={
-              "dropdown-menu absolute top-full right-0 z-50 h-fit border-[1px] p-4"
-            }
+            className={`dropdown-menu absolute top-full right-0 z-50 h-fit border-[1px] bg-black p-4 transition-all duration-300 ease-in-out ${
+              dropdownOpen
+                ? "visible translate-y-0 opacity-100"
+                : "invisible -translate-y-2 opacity-0"
+            } `}
           >
             <DropdownItem src={"/photography"}>Gallery</DropdownItem>
             <DropdownItem src={"#"}>Locations</DropdownItem>
             <hr />
             <DropdownItem src={"/landscape"}>Landscape</DropdownItem>
             <DropdownItem src={"#"}>Water</DropdownItem>
-            <DropdownItem src={"astro"}>Astro</DropdownItem>
+            <DropdownItem src={"/astro"}>Astro</DropdownItem>
             <DropdownItem src={"#"}>Macro</DropdownItem>
           </div>
         </div>

@@ -25,12 +25,16 @@ export default async function CollectionPage({ params }) {
   });
 
   return (
-    <main className={"px-40"}>
+    <main className={"px-52"}>
       <h1>{collection.title}</h1>
       <p>{collection.description}</p>
 
       <Fancybox>
-        <div className={"flex gap-2"}>
+        <div
+          className={
+            "grid grid-cols-3 gap-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
+          }
+        >
           {photos.map((photo) => {
             const metadata = getPhotoMetadata(photo);
 
@@ -50,15 +54,13 @@ export default async function CollectionPage({ params }) {
                 href={fullSizeImageUrl(photo.image)}
                 data-fancybox={collection.slug.current}
                 data-photo={JSON.stringify(photoInfo)}
-                className="group relative aspect-square border-10"
+                className="gallery-image group relative aspect-square"
               >
                 <Image
                   src={photo.image.asset.url}
                   alt={photo.alt || photo.title}
-                  width={300}
-                  height={300}
                   sizes="(max-width: 768px) 50vw, 25vw"
-                  className="object-cover"
+                  className="h-full w-full object-cover"
                   placeholder={
                     photo.image.asset.metadata.lqip ? "blur" : "empty"
                   }
