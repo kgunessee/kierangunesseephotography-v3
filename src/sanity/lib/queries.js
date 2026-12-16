@@ -49,6 +49,7 @@ export const collectionsQuery = `
     description,
     featured,
     order,
+    tags,
 
     coverImage-> {
       _id,
@@ -81,8 +82,18 @@ export const collectionBySlugQuery = `
     description,
     featured,
 
-    "filters": coalesce(filters[].filterKey, []),
+    coverImage-> {
+      title,
+      alt,
+      image {
+        asset-> {
+          _id,
+          url
+        }
+      }
+    },
 
+    "filters": coalesce(filters[].filterKey, []),
     "enableSearch": coalesce(enableSearch, true),
     "enableFilterMode": coalesce(enableFilterMode, true),
     "defaultFilterMode": coalesce(defaultFilterMode, "and")

@@ -113,3 +113,121 @@ export function generateFilterOptions(photos, configuredFilters = []) {
       .filter((filter) => filter.options.length > 0)
   );
 }
+export function matchesSelectedFilters(
+  photo,
+  selectedFilters = {},
+  mode = "and",
+) {
+  // Remove filter categories with no selected values.
+  const activeFilters = Object.entries(selectedFilters).filter(
+    ([, values]) => values.length > 0,
+  );
+
+  // If no filters are selected, the photograph matches.
+  if (activeFilters.length === 0) {
+    return true;
+  }
+
+  // Check whether the photograph matches each category.
+  const matches = activeFilters.map(([filterKey, selectedValues]) => {
+    const photoValues = getFilterValues(photo, filterKey);
+
+    return selectedValues.some((value) => photoValues.includes(value));
+  });
+
+  // Match Any (OR)
+  if (mode === "or") {
+    return matches.some(Boolean);
+  }
+
+  // Match All (AND)
+  return matches.every(Boolean);
+}
+
+export function matchesSearch(photo, search = "") {
+  const searchTerm = search.toLowerCase().trim();
+
+  // An empty search matches every photograph.
+  if (!searchTerm) {
+    return true;
+  }
+
+  const metadata = getPhotoMetadata(photo);
+  const astro = photo.astroMetadata ?? {};
+
+  const catalogueIds = astro.catalogueIds ?? [];
+
+  const searchableFields = [
+    // General information
+    photo.title,
+    photo.description,
+    photo.location,
+    photo.country,
+    metadata.dateTaken,
+
+    // Organisation
+    ...(photo.objectTypes ?? []),
+    ...(photo.tags ?? []),
+
+    // Camera metadata
+    metadata.cameraMake,
+    metadata.cameraModel,
+    metadata.lensModel,
+    metadata.focalLength,
+
+    // Astrophotography metadata
+    ...catalogueIds,
+    ...catalogueIds.map((id) => id.replace(/\s+/g, "")),
+    astro.constellation,
+    astro.colourPalette,
+    astro.cameraType,
+    astro.camera,
+    astro.telescope,
+    astro.focalLength != null ? `${astro.focalLength}mm` : null,
+  ];
+
+  // Combine everything into a single searchable string.
+  const searchableText = searchableFields
+    .filter((value) => value != null)
+    .join(" ")
+    .toLowerCase();
+
+  // Split the search into individual words.
+  const searchWords = searchTerm.split(/\s+/);
+
+  // Every search word must appear somewhere in the metadata.
+  return searchWords.every((word) => searchableText.includes(word));
+}
+
+export function filterPhotos(
+  photos,
+  { selectedFilters = {}, search = "", mode = "and" } = {},
+) {
+  return photos.filter((photo) => {
+    const matchesFilters = matchesSelectedFilters(photo, selectedFilters, mode);
+
+    const matchesSearchTerm = matchesSearch(photo, search);
+
+    return matchesFilters && matchesSearchTerm;
+  });
+}
+
+export function toggleFilterValue(selectedFilters, filterKey, value) {
+  const currentValues = selectedFilters[filterKey] ?? [];
+
+  const updatedValues = currentValues.includes(value)
+    ? currentValues.filter((item) => item !== value)
+    : [...currentValues, value];
+
+  const updatedFilters = {
+    ...selectedFilters,
+    [filterKey]: updatedValues,
+  };
+
+  // Remove the category if it has no selected values.
+  if (updatedValues.length === 0) {
+    delete updatedFilters[filterKey];
+  }
+
+  return updatedFilters;
+}

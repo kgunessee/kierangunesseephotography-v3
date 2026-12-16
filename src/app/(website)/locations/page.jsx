@@ -1,12 +1,26 @@
-import { client } from "@/sanity/lib/client";
+import { sanityFetch } from "@/sanity/lib/fetch";
 import { collectionsQuery } from "@/sanity/lib/queries";
 import { Image } from "next-sanity/image";
 import Link from "next/link";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
+
+export const metadata = {
+  title: "Photography",
+  description:
+    "Browse photography collections by Kieran Gunessee, including landscapes, astrophotography, macro and more.",
+
+  alternates: {
+    canonical: "/photography",
+  },
+};
 
 export default async function PhotographyPage() {
-  const collections = await client.fetch(collectionsQuery);
+  const allCollections = await sanityFetch(collectionsQuery);
+
+  const collections = allCollections.filter((collection) =>
+    collection.tags?.includes("location"),
+  );
 
   return (
     <main>

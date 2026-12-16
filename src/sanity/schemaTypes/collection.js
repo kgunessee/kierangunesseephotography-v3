@@ -157,6 +157,18 @@ export default defineType({
       },
       initialValue: "and",
     }),
+    defineField({
+      name: "tags",
+      title: "Collection Tags",
+      type: "array",
+      of: [{ type: "string" }],
+      options: {
+        layout: "tags",
+      },
+      validation: (Rule) => Rule.unique(),
+      description:
+        "Use tags to control where this collection appears on the website.",
+    }),
   ],
 
   preview: {
