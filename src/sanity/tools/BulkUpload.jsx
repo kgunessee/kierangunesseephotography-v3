@@ -16,7 +16,7 @@ import {
   Checkbox,
 } from "@sanity/ui";
 
-import { UploadIcon, RemoveIcon } from "@sanity/icons";
+import { UploadIcon } from "@sanity/icons";
 
 export default function BulkUpload() {
   const client = useClient({
@@ -402,7 +402,7 @@ export default function BulkUpload() {
 
                     {/* Remove photograph */}
                     <Button
-                      icon={RemoveIcon}
+                      text="Remove"
                       aria-label="Remove photograph"
                       mode="bleed"
                       tone="critical"

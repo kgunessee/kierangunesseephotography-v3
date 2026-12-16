@@ -15,6 +15,8 @@ export const photographsQuery = `
     order,
     tags,
     manualExif,
+    objectTypes,
+    astroMetadata,
 
     collections[]-> {
       _id,
@@ -77,7 +79,13 @@ export const collectionBySlugQuery = `
     title,
     slug,
     description,
-    featured
+    featured,
+
+    "filters": coalesce(filters[].filterKey, []),
+
+    "enableSearch": coalesce(enableSearch, true),
+    "enableFilterMode": coalesce(enableFilterMode, true),
+    "defaultFilterMode": coalesce(defaultFilterMode, "and")
   }
 `;
 
@@ -102,6 +110,8 @@ export const photographsByCollectionQuery = `
     order,
     tags,
     manualExif,
+    objectTypes,
+    astroMetadata,
 
     collections[]-> {
       _id,

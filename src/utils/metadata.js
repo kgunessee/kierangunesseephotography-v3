@@ -109,3 +109,20 @@ export function getPhotoMetadata(photo) {
     locationUrl: photo.locationUrl ?? null,
   };
 }
+
+export function formatIntegrationTime(minutes) {
+  if (minutes == null || minutes < 0) return null;
+
+  const total = Math.round(minutes);
+  const hours = Math.floor(total / 60);
+  const remainingMinutes = total % 60;
+
+  return (
+    [
+      hours > 0 ? `${hours}h` : null,
+      remainingMinutes > 0 ? `${remainingMinutes}m` : null,
+    ]
+      .filter(Boolean)
+      .join(" ") || "0m"
+  );
+}

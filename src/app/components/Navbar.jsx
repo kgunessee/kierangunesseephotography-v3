@@ -73,6 +73,7 @@ export default function Navbar() {
             <DropdownItem src={"#"}>Water</DropdownItem>
             <DropdownItem src={"/astro"}>Astro</DropdownItem>
             <DropdownItem src={"#"}>Macro</DropdownItem>
+            <DropdownItem src={"/iceland"}>Iceland</DropdownItem>
           </div>
         </div>
       </div>

@@ -24,6 +24,10 @@ export default defineType({
       title: "Camera Metadata",
     },
     {
+      name: "astro",
+      title: "Astrophotography",
+    },
+    {
       name: "settings",
       title: "Settings",
     },
@@ -101,6 +105,18 @@ export default defineType({
     defineField({
       name: "tags",
       title: "Tags",
+      type: "array",
+      group: "organisation",
+      of: [{ type: "string" }],
+      options: {
+        layout: "tags",
+      },
+      validation: (Rule) => Rule.unique(),
+    }),
+    defineField({
+      name: "objectTypes",
+      title: "Object Types",
+      description: "The subjects or objects depicted in the photograph.",
       type: "array",
       group: "organisation",
       of: [{ type: "string" }],
@@ -242,6 +258,187 @@ export default defineType({
         "Optional manual override for the date in the EXIF metadata.",
       type: "date",
       group: "location",
+    }),
+
+    // ASTROPHOTOGRAPHY
+
+    defineField({
+      name: "astroMetadata",
+      title: "Astrophotography Metadata",
+      type: "object",
+      group: "astro",
+
+      options: {
+        collapsible: false,
+      },
+
+      fields: [
+        // OBJECT INFORMATION
+
+        defineField({
+          name: "catalogueIds",
+          title: "Catalogue IDs",
+          description: "For example: M31, NGC 224 or IC 434.",
+          type: "array",
+          of: [{ type: "string" }],
+          options: {
+            layout: "tags",
+          },
+          validation: (Rule) => Rule.unique(),
+        }),
+
+        defineField({
+          name: "constellation",
+          title: "Constellation",
+          type: "string",
+        }),
+
+        defineField({
+          name: "colourPalette",
+          title: "Colour Palette",
+          type: "string",
+          options: {
+            list: [
+              { title: "RGB", value: "RGB" },
+              { title: "LRGB", value: "LRGB" },
+              { title: "SHO (Hubble Palette)", value: "SHO" },
+              { title: "HOO", value: "HOO" },
+              { title: "HSO", value: "HSO" },
+              { title: "HaRGB", value: "HaRGB" },
+              { title: "Monochrome", value: "Monochrome" },
+              { title: "Other", value: "Other" },
+            ],
+          },
+        }),
+
+        // EQUIPMENT
+
+        defineField({
+          name: "cameraType",
+          title: "Camera Type",
+          type: "string",
+          options: {
+            list: [
+              { title: "Monochrome", value: "Mono" },
+              { title: "One Shot Colour", value: "OSC" },
+              { title: "DSLR", value: "DSLR" },
+              { title: "Mirrorless", value: "Mirrorless" },
+            ],
+          },
+        }),
+
+        defineField({
+          name: "camera",
+          title: "Camera",
+          type: "string",
+        }),
+
+        defineField({
+          name: "telescope",
+          title: "Telescope / Lens",
+          type: "string",
+        }),
+
+        defineField({
+          name: "mount",
+          title: "Mount",
+          type: "string",
+        }),
+
+        defineField({
+          name: "guideCamera",
+          title: "Guide Camera",
+          type: "string",
+        }),
+
+        defineField({
+          name: "guideScope",
+          title: "Guide Scope",
+          type: "string",
+        }),
+
+        defineField({
+          name: "focalLength",
+          title: "Focal Length (mm)",
+          type: "number",
+          validation: (Rule) => Rule.positive(),
+        }),
+
+        defineField({
+          name: "focalRatio",
+          title: "Focal Ratio",
+          description: "Enter the number without f/.",
+          type: "number",
+          validation: (Rule) => Rule.positive(),
+        }),
+
+        defineField({
+          name: "filters",
+          title: "Filters Used",
+          type: "array",
+          of: [{ type: "string" }],
+          options: {
+            layout: "tags",
+          },
+          validation: (Rule) => Rule.unique(),
+        }),
+
+        // ACQUISITION
+
+        defineField({
+          name: "integrationMinutes",
+          title: "Total Integration Time (Minutes)",
+          description: "For example, 510 minutes = 8h 30m.",
+          type: "number",
+          validation: (Rule) => Rule.positive(),
+        }),
+
+        defineField({
+          name: "exposureSeconds",
+          title: "Individual Exposure (Seconds)",
+          type: "number",
+          validation: (Rule) => Rule.positive(),
+        }),
+
+        defineField({
+          name: "exposureCount",
+          title: "Number of Exposures",
+          type: "number",
+          validation: (Rule) => Rule.positive().integer(),
+        }),
+
+        defineField({
+          name: "gain",
+          title: "Gain",
+          type: "number",
+        }),
+
+        defineField({
+          name: "offset",
+          title: "Offset",
+          type: "number",
+        }),
+
+        defineField({
+          name: "sensorTemperature",
+          title: "Sensor Temperature (°C)",
+          type: "number",
+        }),
+
+        // SOFTWARE
+
+        defineField({
+          name: "acquisitionSoftware",
+          title: "Acquisition Software",
+          type: "string",
+        }),
+
+        defineField({
+          name: "processingSoftware",
+          title: "Processing Software",
+          type: "string",
+        }),
+      ],
     }),
 
     // SETTINGS

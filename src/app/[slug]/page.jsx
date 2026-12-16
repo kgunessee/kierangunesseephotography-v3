@@ -8,6 +8,7 @@ import { fullSizeImageUrl } from "@/sanity/lib/image";
 import { Image } from "next-sanity/image";
 import { notFound } from "next/navigation";
 import { getPhotoMetadata } from "@/utils/metadata";
+import { generateFilterOptions } from "@/utils/filtering";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +24,11 @@ export default async function CollectionPage({ params }) {
   const photos = await client.fetch(photographsByCollectionQuery, {
     collectionId: collection._id,
   });
+
+  const filters = generateFilterOptions(photos, collection.filters ?? []);
+
+  console.log("Configured filters:", collection.filters);
+  console.log("Generated filters:", filters);
 
   return (
     <main className={"px-52"}>
@@ -45,6 +51,8 @@ export default async function CollectionPage({ params }) {
               country: photo.country,
               locationUrl: photo.locationUrl,
               showExif: photo.showExif,
+              objectTypes: photo.objectTypes,
+              astroMetadata: photo.astroMetadata,
               metadata,
             };
 
