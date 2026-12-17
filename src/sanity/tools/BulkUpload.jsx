@@ -16,7 +16,8 @@ import {
   Checkbox,
 } from "@sanity/ui";
 
-import { UploadIcon } from "@sanity/icons";
+import { UploadIcon } from "@sanity/icons/Upload";
+import "@sanity/ui/styles.css";
 
 export default function BulkUpload() {
   const client = useClient({
@@ -215,9 +216,9 @@ export default function BulkUpload() {
           margin: "0 auto",
         }}
       >
-        <Stack space={5}>
+        <Stack gap={5}>
           {/* Page heading */}
-          <Stack space={3}>
+          <Stack gap={3}>
             <Heading size={3}>Bulk photograph upload</Heading>
 
             <Text muted>
@@ -246,7 +247,7 @@ export default function BulkUpload() {
             onDragLeave={() => setDragging(false)}
             onDrop={handleDrop}
           >
-            <Stack space={4}>
+            <Stack gap={4}>
               <Text size={4}>
                 <UploadIcon />
               </Text>
@@ -285,11 +286,11 @@ export default function BulkUpload() {
 
           {/* Upload settings */}
           <Card padding={4} border radius={3}>
-            <Stack space={4}>
+            <Stack gap={4}>
               <Heading size={1}>Upload settings</Heading>
 
               {/* Collection selection */}
-              <Stack space={2}>
+              <Stack gap={2}>
                 <Text weight="semibold" size={1}>
                   Assign to collection
                 </Text>
@@ -338,7 +339,7 @@ export default function BulkUpload() {
 
           {/* Selected photographs */}
           {files.length > 0 && (
-            <Stack space={3}>
+            <Stack gap={3}>
               <Flex align="center" justify="space-between">
                 <Heading size={1}>
                   Selected photographs ({files.length})
@@ -372,7 +373,7 @@ export default function BulkUpload() {
                 >
                   <Flex align="center" gap={3}>
                     <Box flex={1}>
-                      <Stack space={2}>
+                      <Stack gap={2}>
                         {/* Editable title */}
                         <TextInput
                           value={item.title}
@@ -418,7 +419,7 @@ export default function BulkUpload() {
           {/* Upload progress */}
           {(uploading || progress > 0) && (
             <Card padding={3} border radius={2}>
-              <Stack space={3}>
+              <Stack gap={3}>
                 <Text size={1}>Batch progress: {progress}%</Text>
 
                 <progress

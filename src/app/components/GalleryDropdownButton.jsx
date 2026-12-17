@@ -1,9 +1,9 @@
 import DropdownItem from "@/app/components/DropdownItem";
+import ChevronRight from "@/app/components/Icons";
 import { useState, useEffect } from "react";
 
 export default function GalleryDropdownButton() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
-
   const toggleDropdown = () => {
     setDropdownOpen((prev) => !prev);
   };
@@ -14,7 +14,6 @@ export default function GalleryDropdownButton() {
         setDropdownOpen(false);
       }
     };
-
     document.addEventListener("click", handleClickOutside);
 
     return () => {
@@ -27,22 +26,25 @@ export default function GalleryDropdownButton() {
       <button
         onClick={toggleDropdown}
         className={
-          "border-[1px] px-3 py-2 hover:cursor-pointer hover:bg-white/10"
+          "flex items-center border-[1px] border-white/40 py-2 pr-1 pl-3 duration-[50ms] hover:cursor-pointer hover:bg-white/10"
         }
       >
         Gallery
+        <ChevronRight
+          className={`${dropdownOpen ? "rotate-90" : "rotate-0"} transform pt-0.5 duration-200`}
+        />
       </button>
 
       <div
-        className={`dropdown-menu absolute top-full right-0 z-50 h-fit border-[1px] bg-black p-4 transition-all duration-300 ease-in-out ${
+        className={`dropdown-menu bg-blue-black absolute top-full right-0 z-50 flex h-fit flex-col gap-1 border-[1px] border-white/40 p-4 transition-all duration-200 ease-in-out ${
           dropdownOpen
-            ? "visible translate-y-0 opacity-100"
-            : "invisible -translate-y-2 opacity-0"
+            ? "visible translate-y-2 opacity-100"
+            : "invisible translate-y-0 opacity-0"
         } `}
       >
         <DropdownItem src={"/photography"}>Gallery</DropdownItem>
         <DropdownItem src={"/locations"}>Locations</DropdownItem>
-        <hr />
+        <hr className={"bg-white/40"} />
         <DropdownItem src={"/landscape"}>Landscape</DropdownItem>
         <DropdownItem src={"#"}>Water</DropdownItem>
         <DropdownItem src={"/astro"}>Astro</DropdownItem>

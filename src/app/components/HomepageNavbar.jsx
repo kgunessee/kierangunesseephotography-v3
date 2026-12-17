@@ -10,10 +10,6 @@ import { MainLogo } from "@/app/components/Icons";
 export default function Navbar() {
   const [border, setBorder] = useState(false);
 
-  const handleBorder = () => {
-    setBorder((prev) => !prev);
-  };
-
   useEffect(() => {
     document.body.classList.toggle("image-border-active", border);
 
@@ -24,11 +20,8 @@ export default function Navbar() {
 
   return (
     <section>
-      <nav className="relative z-20 flex items-end justify-between p-6 px-40 text-white">
+      <nav className="lg:px-desktopXPadding px-mobileXPadding text-almost-white relative z-20 flex items-end justify-end p-6">
         <div className="flex w-fit items-center gap-6">
-          <button onClick={handleBorder}>
-            {border ? "Border On" : "Border Off"}
-          </button>
           <Button page={"/equipment"}>Equipment</Button>
           <GalleryDropdownButton />
         </div>

@@ -2,6 +2,7 @@
 import "./globals.css";
 import Navbar from "@/app/components/Navbar";
 import { siteConfig } from "@/utils/site";
+import { Footer } from "@/app/components/Footer";
 
 // const geistSans = Geist({
 //   variable: "--font-geist-sans",
@@ -48,7 +49,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`h-full antialiased`}>
-      <body className="flex min-h-full flex-col">{children}</body>
+      <body className="flex min-h-full flex-col">
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }

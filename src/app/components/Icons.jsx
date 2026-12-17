@@ -169,7 +169,7 @@ export function TooltipIcon() {
 export function FilterIcon() {
   return (
     <svg
-      className={`filter-icon`}
+      className={`filter-icon opacity-70 hover:opacity-50`}
       xmlns="http://www.w3.org/2000/svg"
       width="28"
       height="28"
@@ -184,7 +184,7 @@ export function FilterIcon() {
 export function ClearSearchIcon() {
   return (
     <svg
-      className={`clear-search-icon opacity-70`}
+      className={`clear-search-icon opacity-70 hover:opacity-50`}
       xmlns="http://www.w3.org/2000/svg"
       width="28"
       height="28"

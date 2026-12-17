@@ -102,6 +102,15 @@ export default async function CollectionPage({ params }) {
     notFound();
   }
 
+  const gradients = {
+    landscape: "bg-green-400",
+    astro: "bg-blue-400",
+  };
+
+  const gradient = Object.entries(gradients).find(([key]) =>
+    collection.title.toLowerCase().includes(key),
+  )?.[1];
+
   const photos = await sanityFetch(photographsByCollectionQuery, {
     collectionId: collection._id,
   });
@@ -109,15 +118,21 @@ export default async function CollectionPage({ params }) {
   const filters = generateFilterOptions(photos, collection.filters ?? []);
 
   return (
-    <main className="px-52">
-      <h1>{collection.title}</h1>
-      <p>{collection.description}</p>
+    <main className="px-mobileXPadding lg:px-desktopXPadding bg-almost-black pb-4">
+      <h1 className={"text-almost-white mt-4 mb-2 text-3xl"}>
+        {collection.title}
+      </h1>
+      <p className={"text-almost-white mb-4 text-xl font-light"}>
+        {collection.description}
+      </p>
+      <hr className={"mb-4 h-[1px] border-none bg-white/40"} />
 
       <Gallery
         key={collection._id}
         photos={photos}
         filters={filters}
         collection={collection}
+        pageGradient={gradient}
       />
     </main>
   );

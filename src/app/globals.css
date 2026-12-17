@@ -5,12 +5,18 @@
   --almost-black: #101010;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 @theme {
   --color-blue-black: #21252d;
   --color-almost-black: #101010;
   --color-almost-white: #efefef;
   --color-light-blue: #92dce5;
   --color-grey-blue: #848fbd;
+  --padding-mobileXPadding: 5px;
+  --padding-desktopXPadding: 200px;
 }
 
 @media (prefers-color-scheme: dark) {

@@ -22,12 +22,17 @@ export default function Navbar() {
   }, [border]);
 
   return (
-    <nav className="flex items-center justify-between bg-black p-6 px-40 text-white">
+    <nav className="lg:px-desktopXPadding px-mobileXPadding bg-blue-black text-almost-white flex items-center justify-between border-b-[1px] border-white/20 p-6">
       <Link href="/" className="text-xl font-semibold">
         <MainLogo mobileWidth={"w-[175px]"} desktopWidth={"md:w-[250px]"} />
       </Link>
       <div className="flex w-fit items-center gap-6">
-        <button onClick={handleBorder}>
+        <button
+          onClick={handleBorder}
+          className={
+            "px-3 py-2 duration-[50ms] hover:cursor-pointer hover:bg-white/10"
+          }
+        >
           {border ? "Border On" : "Border Off"}
         </button>
         <Button page={"/equipment"}>Equipment</Button>

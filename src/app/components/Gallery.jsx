@@ -8,8 +8,14 @@ import { fullSizeImageUrl } from "@/sanity/lib/image";
 import { getPhotoMetadata } from "@/utils/metadata";
 
 import { filterPhotos, toggleFilterValue } from "@/utils/filtering";
+import { ClearSearchIcon, FilterIcon } from "@/app/components/Icons";
 
-export default function Gallery({ photos, filters, collection }) {
+export default function Gallery({
+  photos,
+  filters,
+  collection,
+  pageGradient = "bg-almost-black",
+}) {
   // STATE
 
   const [selectedFilters, setSelectedFilters] = useState({});
@@ -43,18 +49,24 @@ export default function Gallery({ photos, filters, collection }) {
   };
 
   return (
-    <section>
+    <section className={`${pageGradient}`}>
       {/* SEARCH */}
 
       {collection.enableSearch !== false && (
-        <input
-          type="search"
-          placeholder="Search photographs..."
-          aria-label="Search photographs"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          className="border px-4 py-2"
-        />
+        <div className={"flex h-10 w-full items-center"}>
+          <input
+            type="search"
+            placeholder="Search photographs..."
+            aria-label="Search photographs"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            className="text-almost-white w-full bg-white/10 px-4 py-2"
+          />
+          <div className={"flex h-full items-center gap-2 bg-white/10 px-2"}>
+            <ClearSearchIcon />
+            <FilterIcon />
+          </div>
+        </div>
       )}
 
       {/* AND / OR FILTER MODE */}
