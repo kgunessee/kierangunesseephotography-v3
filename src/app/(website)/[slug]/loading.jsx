@@ -1,6 +1,9 @@
 export default function Loading() {
   return (
-    <main className="px-52" aria-busy="true">
+    <main
+      className="lg:px-desktopXPadding px-mobileXPadding mt-6"
+      aria-busy="true"
+    >
       <span className="sr-only">Loading photography collection</span>
 
       <div className="animate-pulse">

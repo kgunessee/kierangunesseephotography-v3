@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Fancybox as NativeFancybox } from "@fancyapps/ui/dist/fancybox/";
 import PhotoInfoModal from "@/app/components/PhotoModal";
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
+import ChevronRight from "@/app/components/Icons";
 
 export default function Fancybox({ children }) {
   const containerRef = useRef(null);
@@ -51,7 +52,7 @@ export default function Fancybox({ children }) {
           },
 
           display: {
-            left: ["counter"],
+            left: [],
             middle: [],
             right: ["info", "toggle1to1", "thumbs", "close"],
           },

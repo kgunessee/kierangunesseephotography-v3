@@ -65,25 +65,25 @@ body {
 }
 
 body.image-border-active .gallery-image {
-  border: 5px solid white;
+  border: 10px solid var(--color-almost-white);
 }
 
 /* Fancybox images */
 body.image-border-active .fancybox__container .f-panzoom__content {
-  border: 15px solid white;
+  border: 25px solid var(--color-almost-white);
 }
 
 .photo-info-modal {
   opacity: 0;
-  transform: translateY(10px);
+  transform: scale(0.9);
   transition:
-    opacity 250ms ease,
-    transform 250ms ease;
+    opacity 200ms ease,
+    transform 200ms ease;
 }
 
 .photo-info-modal.active {
   opacity: 1;
-  transform: translateY(0);
+  transform: scale(1);
 }
 
 .photo-info-modal::backdrop {
@@ -93,4 +93,22 @@ body.image-border-active .fancybox__container .f-panzoom__content {
 
 .photo-info-modal.active::backdrop {
   opacity: 1;
+}
+
+.fancybox__container {
+  --f-thumb-border-radius: 0;
+  padding-top: 1rem;
+}
+
+.fancybox__container .f-button  {
+  background: transparent !important;
+  box-shadow: none;
+  border-radius: 0 !important;
+}
+.fancybox__container .f-button:hover {
+  background: rgb(0 0 0 / 0.2) !important;
+}
+
+.fancybox__backdrop {
+  background: var(--almost-black) !important;
 }

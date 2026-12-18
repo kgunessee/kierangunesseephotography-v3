@@ -166,15 +166,16 @@ export function TooltipIcon() {
   );
 }
 
-export function FilterIcon() {
+export function FilterIcon({ onClick }) {
   return (
     <svg
-      className={`filter-icon opacity-70 hover:opacity-50`}
+      className={`filter-icon opacity-70`}
       xmlns="http://www.w3.org/2000/svg"
       width="28"
       height="28"
       fill="#e8eaed"
       viewBox="0 -960 960 960"
+      onClick={onClick}
     >
       <path d="M400-240v-80h160v80H400zM240-440v-80h480v80H240zM120-640v-80h720v80H120z"></path>
     </svg>
@@ -184,7 +185,7 @@ export function FilterIcon() {
 export function ClearSearchIcon() {
   return (
     <svg
-      className={`clear-search-icon opacity-70 hover:opacity-50`}
+      className={`clear-search-icon opacity-70`}
       xmlns="http://www.w3.org/2000/svg"
       width="28"
       height="28"
@@ -192,6 +193,20 @@ export function ClearSearchIcon() {
       viewBox="0 -960 960 960"
     >
       <path d="M256-200l-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224z"></path>
+    </svg>
+  );
+}
+
+export function LocationIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      height="24px"
+      width="24px"
+      fill="#76ade8"
+    >
+      <path d="M13.41,11.41Q14,10.83 14,10q0-0.83-0.59-1.41T12,8T10.59,8.59T10,10t0.59,1.41T12,12t1.41-0.59ZM12,19.35q3.05-2.8 4.53-5.09Q18,11.98 18,10.2q0-2.73-1.74-4.46Q14.53,4 12,4T7.74,5.74Q6,7.47 6,10.2q0,1.78 1.48,4.06T12,19.35ZM12,22q-4.02-3.43-6.01-6.36T4,10.2Q4,6.45 6.41,4.22T12,2t5.59,2.22T20,10.2q0,2.5-1.99,5.44Q16.03,18.58 12,22Zm0-12Z" />
     </svg>
   );
 }

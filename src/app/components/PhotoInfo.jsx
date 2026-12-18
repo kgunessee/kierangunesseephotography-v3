@@ -1,4 +1,5 @@
 import { formatIntegrationTime } from "@/utils/metadata";
+import { LocationIcon } from "@/app/components/Icons";
 
 export default function PhotoInfo({ photo }) {
   if (!photo) return null;
@@ -13,6 +14,16 @@ export default function PhotoInfo({ photo }) {
       value !== "" &&
       (!Array.isArray(value) || value.length > 0),
   );
+
+  const formatDate = (iso) =>
+    new Date(iso).toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      timeZone: "Europe/London",
+    });
+
+  console.log(metadata.dateTaken);
 
   // Conventional camera metadata
 
@@ -60,14 +71,32 @@ export default function PhotoInfo({ photo }) {
   ];
 
   return (
-    <div className="space-y-4">
+    <div className="">
       {/* General photograph information */}
 
-      <h2>{photo.title}</h2>
+      <h2 className={"mb-1 text-2xl font-semibold"}>{photo.title}</h2>
+      <div className={"flex gap-0.5"}>
+        <p className={"text-blue-300/80"}>
+          {metadata.dateTaken && (
+            <span>{formatDate(metadata.dateTaken)} // </span>
+          )}
+          {photo.location && <span>{photo.location}, </span>}
+          {photo.country && <span>{photo.country}</span>}
+        </p>
 
-      {photo.description && <p>{photo.description}</p>}
-      {photo.location && <p>{photo.location}</p>}
-      {photo.country && <p>{photo.country}</p>}
+        {photo.locationUrl && (
+          <a
+            className={"hover:opacity-80"}
+            href={photo.locationUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <LocationIcon />
+          </a>
+        )}
+      </div>
+
+      <h3 className={"mt-4 mb-2 text-lg font-semibold"}>Image Details</h3>
 
       {/* Conventional camera metadata */}
 
@@ -77,7 +106,7 @@ export default function PhotoInfo({ photo }) {
             {cameraSettings
               .filter(([, value]) => value != null && value !== "")
               .map(([label, value]) => (
-                <li key={label}>
+                <li className={"mb-1"} key={label}>
                   <strong>{label}</strong>: {value}
                 </li>
               ))}
@@ -89,12 +118,11 @@ export default function PhotoInfo({ photo }) {
 
       {hasAstroMetadata && (
         <div>
-          <h3>Astrophotography Metadata</h3>
           <ul className={"list-disc pl-3"}>
             {astroSettings
               .filter(([, value]) => value != null && value !== "")
               .map(([label, value]) => (
-                <li key={label}>
+                <li className={"mb-1"} key={label}>
                   <strong>{label}</strong>: {value}
                 </li>
               ))}
@@ -103,16 +131,13 @@ export default function PhotoInfo({ photo }) {
       )}
 
       {/* Shared metadata */}
-
-      {metadata.resolution && <p>Resolution: {metadata.resolution}</p>}
-
-      {metadata.dateTaken && <p>Date Taken: {metadata.dateTaken}</p>}
-
-      {photo.locationUrl && (
-        <a href={photo.locationUrl} target="_blank" rel="noopener noreferrer">
-          View Location
-        </a>
-      )}
+      <hr className={"my-4 h-[1px] border-none bg-white/40"} />
+      {photo.description && <p>{photo.description}</p>}
+      {/*{metadata.resolution && (*/}
+      {/*  <p className={"mt-2 text-sm opacity-30"}>*/}
+      {/*    Resolution: {metadata.resolution}*/}
+      {/*  </p>*/}
+      {/*)}*/}
     </div>
   );
 }

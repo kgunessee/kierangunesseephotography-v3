@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useEffect } from "react";
 import { AstrobinLogo, InstagramLogo } from "@/app/components/Icons";
 
 export function Footer() {
@@ -16,7 +15,7 @@ export function Footer() {
         <p
           className={`text-almostBlack/70 dark:text-almostWhite/70 mb-2 text-sm sm:mb-0 lg:text-base`}
         >
-          © Kieran Gunessee {year}. Website designed and developed by me.
+          © Kieran Gunessee {year}.
         </p>
         <div
           className={`relative flex items-center gap-4 rounded p-1 opacity-80`}

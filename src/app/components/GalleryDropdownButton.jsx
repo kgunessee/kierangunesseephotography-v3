@@ -46,10 +46,10 @@ export default function GalleryDropdownButton() {
         <DropdownItem src={"/locations"}>Locations</DropdownItem>
         <hr className={"bg-white/40"} />
         <DropdownItem src={"/landscape"}>Landscape</DropdownItem>
-        <DropdownItem src={"#"}>Water</DropdownItem>
+        <DropdownItem src={"/water"}>Water</DropdownItem>
         <DropdownItem src={"/astro"}>Astro</DropdownItem>
-        <DropdownItem src={"#"}>Macro</DropdownItem>
-        <DropdownItem src={"/iceland"}>Iceland</DropdownItem>
+        <DropdownItem src={"/macro"}>Macro</DropdownItem>
+        <DropdownItem src={"/woodland"}>Woodland</DropdownItem>
       </div>
     </div>
   );

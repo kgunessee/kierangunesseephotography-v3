@@ -103,8 +103,11 @@ export default async function CollectionPage({ params }) {
   }
 
   const gradients = {
-    landscape: "bg-green-400",
-    astro: "bg-blue-400",
+    landscape: "to-emerald-600/10",
+    astro: "to-indigo-700/[7%]",
+    water: "to-sky-500/10",
+    macro: "to-amber-600/[7%]",
+    woodland: "to-green-700/[10%]",
   };
 
   const gradient = Object.entries(gradients).find(([key]) =>
@@ -118,7 +121,9 @@ export default async function CollectionPage({ params }) {
   const filters = generateFilterOptions(photos, collection.filters ?? []);
 
   return (
-    <main className="px-mobileXPadding lg:px-desktopXPadding bg-almost-black pb-4">
+    <main
+      className={`px-mobileXPadding lg:px-desktopXPadding bg-gradient-fromto-tr from-50% ${gradient} pb-4`}
+    >
       <h1 className={"text-almost-white mt-4 mb-2 text-3xl"}>
         {collection.title}
       </h1>
@@ -132,7 +137,6 @@ export default async function CollectionPage({ params }) {
         photos={photos}
         filters={filters}
         collection={collection}
-        pageGradient={gradient}
       />
     </main>
   );

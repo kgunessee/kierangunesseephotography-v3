@@ -43,7 +43,9 @@ export default function Home() {
           </Button>
         </div>
       </section>
-      <GalleryAllCategories />
+      <div id="gal">
+        <GalleryAllCategories />
+      </div>
     </main>
   );
 }

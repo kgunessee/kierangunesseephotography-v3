@@ -10,16 +10,12 @@ import { getPhotoMetadata } from "@/utils/metadata";
 import { filterPhotos, toggleFilterValue } from "@/utils/filtering";
 import { ClearSearchIcon, FilterIcon } from "@/app/components/Icons";
 
-export default function Gallery({
-  photos,
-  filters,
-  collection,
-  pageGradient = "bg-almost-black",
-}) {
+export default function Gallery({ photos, filters, collection }) {
   // STATE
 
   const [selectedFilters, setSelectedFilters] = useState({});
   const [search, setSearch] = useState("");
+  const [toggleFilters, setToggleFilters] = useState(false);
 
   const [filterMode, setFilterMode] = useState(
     collection.defaultFilterMode || "and",
@@ -48,103 +44,141 @@ export default function Gallery({
     setSearch("");
   };
 
+  const handleToggleFilters = () => {
+    setToggleFilters((prev) => !prev);
+  };
+
+  const buttonStyles = {
+    active:
+      "text-almost-white bg-sky-700 hover:bg-sky-700/90 active:bg-sky-700/80",
+    default: "bg-white/10 hover:bg-white/15 active:bg-white/10",
+  };
+
   return (
-    <section className={`${pageGradient}`}>
+    <section className={"text-almost-white relative"}>
       {/* SEARCH */}
 
       {collection.enableSearch !== false && (
         <div className={"flex h-10 w-full items-center"}>
           <input
             type="search"
-            placeholder="Search photographs..."
+            placeholder={
+              collection.title === "Astro"
+                ? "Search by name, object or catalogue ID..."
+                : "Search by location, subject or name..."
+            }
             aria-label="Search photographs"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             className="text-almost-white w-full bg-white/10 px-4 py-2"
           />
           <div className={"flex h-full items-center gap-2 bg-white/10 px-2"}>
-            <ClearSearchIcon />
-            <FilterIcon />
+            <div
+              className={
+                "hover:cursor-pointer hover:bg-white/10 active:bg-white/[7%]"
+              }
+            >
+              <ClearSearchIcon />
+            </div>
+            <div
+              className={
+                "hover:cursor-pointer hover:bg-white/10 active:bg-white/[7%]"
+              }
+            >
+              <div
+                className={"absolute top-1 right-1 h-2 w-2 bg-sky-500"}
+              ></div>
+              <FilterIcon onClick={handleToggleFilters} />
+            </div>
           </div>
         </div>
       )}
 
-      {/* AND / OR FILTER MODE */}
+      <div
+        className={`${toggleFilters ? "my-4 max-h-80" : "my-0 mb-4 max-h-0 overflow-hidden"} text-almost-white/90 duration-200`}
+      >
+        {/* AND / OR FILTER MODE */}
 
-      {collection.enableFilterMode !== false && filters.length > 0 && (
-        <div className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => setFilterMode("and")}
-            aria-pressed={filterMode === "and"}
-            className={filterMode === "and" ? "active" : ""}
-          >
-            Match All (AND)
-          </button>
+        {collection.enableFilterMode !== false && filters.length > 0 && (
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => setFilterMode("or")}
+              aria-pressed={filterMode === "or"}
+              className={`px-2 py-1 text-sm duration-75 ${filterMode === "or" ? `${buttonStyles.active} active` : buttonStyles.default}`}
+            >
+              Match Any (OR)
+            </button>
 
-          <button
-            type="button"
-            onClick={() => setFilterMode("or")}
-            aria-pressed={filterMode === "or"}
-            className={filterMode === "or" ? "active" : ""}
-          >
-            Match Any (OR)
-          </button>
+            <button
+              type="button"
+              onClick={() => setFilterMode("and")}
+              aria-pressed={filterMode === "and"}
+              className={`px-2 py-1 text-sm duration-75 ${
+                filterMode === "and"
+                  ? buttonStyles.active
+                  : buttonStyles.default
+              }`}
+            >
+              Match All (AND)
+            </button>
+
+            <button className={"text-sm"} type="button" onClick={clearFilters}>
+              Clear Filters
+            </button>
+          </div>
+        )}
+
+        <hr className={"my-4 h-[1px] border-none bg-white/40"} />
+
+        {/* FILTER OPTIONS */}
+
+        <div className="flex flex-wrap gap-6">
+          {filters.map((filter) => (
+            <fieldset key={filter.key} className={"flex gap-2"}>
+              <legend className={"mb-0.5"}>{filter.label}</legend>
+
+              {filter.options.map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  onClick={() => handleFilterChange(filter.key, option)}
+                  className={`px-2 py-1 text-sm duration-75 ${
+                    selectedFilters[filter.key]?.includes(option)
+                      ? buttonStyles.active
+                      : buttonStyles.default
+                  }`}
+                >
+                  {option}
+                </button>
+              ))}
+            </fieldset>
+          ))}
         </div>
-      )}
-
-      {/* FILTER OPTIONS */}
-
-      <div className="flex flex-wrap gap-6">
-        {filters.map((filter) => (
-          <fieldset key={filter.key}>
-            <legend>{filter.label}</legend>
-
-            {filter.options.map((option) => (
-              <button
-                key={option}
-                type="button"
-                onClick={() => handleFilterChange(filter.key, option)}
-                className={
-                  selectedFilters[filter.key]?.includes(option) ? "active" : ""
-                }
-              >
-                {option}
-              </button>
-            ))}
-          </fieldset>
-        ))}
       </div>
-
       {/* ACTIVE FILTERS */}
 
-      <div className="flex flex-wrap gap-2">
-        {Object.entries(selectedFilters).flatMap(([filterKey, values]) =>
-          values.map((value) => (
-            <button
-              key={`${filterKey}-${value}`}
-              type="button"
-              onClick={() => handleFilterChange(filterKey, value)}
-              aria-label={`Remove ${value} filter`}
-              className="rounded border px-3 py-1"
-            >
-              {value} ×
-            </button>
-          )),
-        )}
-      </div>
-
-      {/* CLEAR FILTERS */}
-
-      <button type="button" onClick={clearFilters}>
-        Clear Filters
-      </button>
+      {/*<div className="flex flex-wrap gap-2">*/}
+      {/*  {Object.entries(selectedFilters).flatMap(([filterKey, values]) =>*/}
+      {/*    values.map((value) => (*/}
+      {/*      <button*/}
+      {/*        key={`${filterKey}-${value}`}*/}
+      {/*        type="button"*/}
+      {/*        onClick={() => handleFilterChange(filterKey, value)}*/}
+      {/*        aria-label={`Remove ${value} filter`}*/}
+      {/*        className="rounded border px-3 py-1"*/}
+      {/*      >*/}
+      {/*        {value} ×*/}
+      {/*      </button>*/}
+      {/*    )),*/}
+      {/*  )}*/}
+      {/*</div>*/}
 
       {/* PHOTOGRAPH COUNT */}
 
-      <p aria-live="polite">
-        Showing {filteredPhotos.length} of {photos.length} photographs
-      </p>
+      {/*<p aria-live="polite">*/}
+      {/*  Showing {filteredPhotos.length} of {photos.length} photographs*/}
+      {/*</p>*/}
 
       {/* NO RESULTS */}
 
@@ -200,7 +234,7 @@ export default function Gallery({
 
                 <h3
                   className={
-                    "absolute bottom-2 left-2 translate-y-2 opacity-0 duration-200 group-hover:translate-y-0 group-hover:opacity-100"
+                    "absolute bottom-2 left-3 translate-y-2 text-lg opacity-0 duration-200 group-hover:translate-y-0 group-hover:opacity-100"
                   }
                 >
                   {photo.title}
