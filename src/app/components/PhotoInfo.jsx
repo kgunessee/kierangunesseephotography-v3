@@ -28,7 +28,7 @@ export default function PhotoInfo({ photo }) {
   // Conventional camera metadata
 
   const cameraSettings = [
-    ["Camera", metadata.cameraModel],
+    ["Camera", metadata.cameraMake + " " + metadata.cameraModel],
     ["Lens", metadata.lensModel],
     ["Aperture", metadata.aperture],
     ["Shutter Speed", metadata.shutterSpeed],
@@ -52,7 +52,7 @@ export default function PhotoInfo({ photo }) {
       "Focal Length",
       astro.focalLength != null ? `${astro.focalLength}mm` : null,
     ],
-    ["Focal Ratio", astro.focalRatio != null ? `f/${astro.focalRatio}` : null],
+    ["Focal Ratio", astro.focalRatio != null ? `ƒ/${astro.focalRatio}` : null],
     ["Filters", astro.filters?.join(", ")],
     ["Integration Time", formatIntegrationTime(astro.integrationMinutes)],
     [

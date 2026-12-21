@@ -213,6 +213,7 @@ export default function Gallery({ photos, filters, collection }) {
                 href={fullSizeImageUrl(photo.image)}
                 data-fancybox={collection.slug.current}
                 data-photo={JSON.stringify(photoInfo)}
+                data-download-src={`${photo.image.asset.url}?dl=`}
                 className="gallery-image group relative aspect-square"
               >
                 <Image
