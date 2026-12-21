@@ -44,7 +44,7 @@ export default function GalleryDropdownButton() {
       >
         <DropdownItem src={"/photography"}>Gallery</DropdownItem>
         <DropdownItem src={"/locations"}>Locations</DropdownItem>
-        <hr className={"bg-white/40"} />
+        <hr className={"my-2 bg-white/40"} />
         <DropdownItem src={"/landscape"}>Landscape</DropdownItem>
         <DropdownItem src={"/water"}>Water</DropdownItem>
         <DropdownItem src={"/astro"}>Astro</DropdownItem>

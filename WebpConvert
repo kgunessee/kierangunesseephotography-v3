@@ -1,0 +1,16 @@
+$cwebp = "C:\Users\cs2\Documents\libwebp-1.6.0-windows-x64\bin\cwebp.exe"
+
+$inputFolder = "C:\Users\cs2\Downloads\Photo website-20261221T101339Z-1-001\Photo website"
+$outputFolder = Join-Path $inputFolder "WebP"
+
+New-Item -ItemType Directory -Force -Path $outputFolder | Out-Null
+
+Get-ChildItem $inputFolder -Recurse -File | Where-Object {
+    $_.Extension -in ".jpg", ".jpeg" -and $_.DirectoryName -ne $outputFolder
+} | ForEach-Object {
+    $outputFile = Join-Path $outputFolder ($_.BaseName + ".webp")
+
+    & $cwebp -lossless -metadata all $_.FullName -o $outputFile
+
+    Write-Host "Converted: $($_.Name)"
+}

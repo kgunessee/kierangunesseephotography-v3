@@ -19,6 +19,38 @@ import {
 import { UploadIcon } from "@sanity/icons/Upload";
 import "@sanity/ui/styles.css";
 
+const buildManualExif = (metadata = {}) => {
+  const exif = metadata.exif ?? {};
+  const camera = metadata.image ?? {};
+  const shutter = exif.ExposureTime;
+
+  const fields = {
+    cameraMake: camera.Make?.trim(),
+    cameraModel: camera.Model?.trim(),
+    lensModel: exif.LensModel?.trim(),
+    aperture: exif.FNumber,
+    shutterSpeed: shutter
+      ? shutter < 1
+        ? `1/${Math.round(1 / shutter)}`
+        : String(shutter)
+      : undefined,
+    iso: exif.ISO,
+    focalLength: exif.FocalLength,
+    focalLength35mm: exif.FocalLengthIn35mmFormat,
+    exposureCompensation: exif.ExposureBiasValue,
+    flash: Number.isInteger(exif.Flash)
+      ? exif.Flash & 1
+        ? "fired"
+        : "notFired"
+      : undefined,
+  };
+
+  // Leave out anything the file doesn't contain
+  return Object.fromEntries(
+    Object.entries(fields).filter(([, value]) => value != null && value !== ""),
+  );
+};
+
 export default function BulkUpload() {
   const client = useClient({
     apiVersion: "2025-01-01",
@@ -143,7 +175,7 @@ export default function BulkUpload() {
           // Upload image and extract EXIF metadata
           const asset = await client.assets.upload("image", item.file, {
             filename: item.file.name,
-            extract: ["exif", "palette", "lqip", "blurhash"],
+            extract: ["exif", "image", "palette", "lqip", "blurhash"],
           });
 
           updateFile(item.id, {
@@ -182,6 +214,7 @@ export default function BulkUpload() {
             ],
 
             showExif: true,
+            manualExif: buildManualExif(asset.metadata),
             featured: false,
           });
 

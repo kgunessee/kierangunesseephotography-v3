@@ -64,7 +64,7 @@ export default defineType({
       description: "Upload a high-resolution JPEG with EXIF metadata.",
       options: {
         hotspot: true,
-        metadata: ["exif", "lqip", "palette", "blurhash", "thumbhash"],
+        metadata: ["exif", "image", "lqip", "palette", "blurhash", "thumbhash"],
       },
       validation: (Rule) => Rule.required(),
     }),

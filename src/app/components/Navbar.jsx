@@ -26,7 +26,7 @@ export default function Navbar() {
       <Link href="/" className="text-xl font-semibold">
         <MainLogo mobileWidth={"w-[175px]"} desktopWidth={"md:w-[250px]"} />
       </Link>
-      <div className="flex w-fit items-center gap-6">
+      <div className="flex w-fit items-center gap-4">
         <button
           onClick={handleBorder}
           className={

@@ -28,7 +28,10 @@ export default function PhotoInfo({ photo }) {
   // Conventional camera metadata
 
   const cameraSettings = [
-    ["Camera", metadata.cameraMake + " " + metadata.cameraModel],
+    [
+      "Camera",
+      [metadata.cameraMake, metadata.cameraModel].filter(Boolean).join(" "),
+    ],
     ["Lens", metadata.lensModel],
     ["Aperture", metadata.aperture],
     ["Shutter Speed", metadata.shutterSpeed],
