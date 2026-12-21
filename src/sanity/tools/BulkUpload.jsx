@@ -215,6 +215,7 @@ export default function BulkUpload() {
 
             showExif: true,
             manualExif: buildManualExif(asset.metadata),
+            dateTaken: asset.metadata?.exif?.DateTimeOriginal?.slice(0, 10),
             featured: false,
           });
 

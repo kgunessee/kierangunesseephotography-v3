@@ -1,6 +1,6 @@
 export const photographsQuery = `
   *[_type == "photograph" && defined(image.asset)]
-  | order(order asc, _createdAt desc) {
+  | order(coalesce(dateTaken, image.asset->metadata.exif.DateTimeOriginal, "") desc, _createdAt desc) {
     _id,
     title,
     slug,
@@ -106,7 +106,7 @@ export const photographsByCollectionQuery = `
     defined(image.asset) &&
     $collectionId in collections[]._ref
   ]
-  | order(order asc, _createdAt desc) {
+  | order(coalesce(dateTaken, image.asset->metadata.exif.DateTimeOriginal, "") desc, _createdAt desc) {
     _id,
     title,
     slug,

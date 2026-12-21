@@ -27,7 +27,7 @@ export const structure = (S) =>
                 .params({ collectionId })
                 // Same order as your website queries
                 .defaultOrdering([
-                  { field: "order", direction: "asc" },
+                  { field: "dateTaken", direction: "desc" },
                   { field: "_createdAt", direction: "desc" },
                 ])
                 .initialValueTemplates([]),
