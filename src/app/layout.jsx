@@ -49,8 +49,8 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`h-full antialiased`}>
-      <body className="flex min-h-full flex-col">
-        {children}
+      <body className="flex min-h-screen flex-col">
+        <main className={"flex-1"}>{children}</main>
         <Footer />
       </body>
     </html>

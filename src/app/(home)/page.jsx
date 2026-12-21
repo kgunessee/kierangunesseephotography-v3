@@ -16,7 +16,7 @@ export const metadata = {
 
 export default function Home() {
   return (
-    <main className={"bg-almost-black"}>
+    <section className={"bg-almost-black"}>
       <section className={"relative h-dvh"}>
         <HomepageBackground className={"absolute inset-0 overflow-hidden"} />
         <div
@@ -46,6 +46,6 @@ export default function Home() {
       <div id="gal">
         <GalleryAllCategories />
       </div>
-    </main>
+    </section>
   );
 }

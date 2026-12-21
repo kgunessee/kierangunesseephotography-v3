@@ -6,7 +6,7 @@ export default function DropdownItem({ children, src }) {
     <Link
       href={src}
       className={
-        "group flex items-center px-2 py-1 duration-[50ms] hover:bg-white/10"
+        "group flex items-center px-2 py-1 duration-75 hover:bg-white/10"
       }
     >
       {children}

@@ -121,7 +121,7 @@ export default async function CollectionPage({ params }) {
   const filters = generateFilterOptions(photos, collection.filters ?? []);
 
   return (
-    <main
+    <section
       className={`px-mobileXPadding lg:px-desktopXPadding bg-gradient-fromto-tr from-50% ${gradient} pb-4`}
     >
       <h1 className={"text-almost-white mt-4 mb-2 text-3xl"}>
@@ -138,6 +138,6 @@ export default async function CollectionPage({ params }) {
         filters={filters}
         collection={collection}
       />
-    </main>
+    </section>
   );
 }

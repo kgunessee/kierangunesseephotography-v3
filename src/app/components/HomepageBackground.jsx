@@ -31,7 +31,7 @@ export default function HomepageBackground() {
           fill
           sizes="100vw"
           loading="eager"
-          className={`object-cover transition-opacity duration-1000 ${
+          className={`relative object-cover transition-opacity duration-1000 ${
             bgImage === index ? "opacity-100" : "opacity-0"
           }`}
         />
