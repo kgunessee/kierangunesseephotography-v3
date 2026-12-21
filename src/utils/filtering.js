@@ -50,7 +50,7 @@ export function getFilterValues(photo, filterKey) {
         : metadata.focalLength,
 
     aperture:
-      astro.focalRatio != null ? `f/${astro.focalRatio}` : metadata.aperture,
+      astro.focalRatio != null ? `ƒ/${astro.focalRatio}` : metadata.aperture,
 
     iso: metadata.iso,
     shutterSpeed: metadata.shutterSpeed,

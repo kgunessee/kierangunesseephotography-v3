@@ -67,7 +67,7 @@ export function getPhotoMetadata(photo) {
 
     lensModel: firstText(manual.lensModel, exif.LensModel),
 
-    aperture: aperture != null ? `f/${aperture}` : null,
+    aperture: aperture != null ? `ƒ/${aperture}` : null,
 
     shutterSpeed:
       formatManualShutterSpeed(manual.shutterSpeed) ??

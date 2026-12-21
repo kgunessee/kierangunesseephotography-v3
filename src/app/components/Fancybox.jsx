@@ -54,7 +54,7 @@ export default function Fancybox({ children }) {
           display: {
             left: [],
             middle: [],
-            right: ["info", "toggle1to1", "thumbs", "close"],
+            right: ["info", "toggle1to1", "thumbs", "download", "close"],
           },
         },
       },
