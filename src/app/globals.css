@@ -89,6 +89,7 @@ body.image-border-active .fancybox__container .f-panzoom__content {
 .photo-info-modal::backdrop {
   opacity: 0;
   transition: opacity 250ms ease;
+  backdrop-filter: blur(7px);
 }
 
 .photo-info-modal.active::backdrop {
@@ -111,4 +112,5 @@ body.image-border-active .fancybox__container .f-panzoom__content {
 
 .fancybox__backdrop {
   background: var(--almost-black) !important;
+
 }

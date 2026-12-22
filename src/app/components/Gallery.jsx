@@ -2,20 +2,19 @@
 
 import { useState } from "react";
 import { Image } from "next-sanity/image";
-
 import Fancybox from "@/app/components/Fancybox";
 import { fullSizeImageUrl } from "@/sanity/lib/image";
 import { getPhotoMetadata } from "@/utils/metadata";
-
 import { filterPhotos, toggleFilterValue } from "@/utils/filtering";
 import { ClearSearchIcon, FilterIcon } from "@/app/components/Icons";
+import FilterDropdown from "@/app/components/FilterDropdown";
 
 export default function Gallery({ photos, filters, collection }) {
   // STATE
 
   const [selectedFilters, setSelectedFilters] = useState({});
   const [search, setSearch] = useState("");
-  const [toggleFilters, setToggleFilters] = useState(false);
+  const [toggleFilters, setToggleFilters] = useState(true);
 
   const [filterMode, setFilterMode] = useState(
     collection.defaultFilterMode || "and",
@@ -85,9 +84,6 @@ export default function Gallery({ photos, filters, collection }) {
                 "hover:cursor-pointer hover:bg-white/10 active:bg-white/[7%]"
               }
             >
-              <div
-                className={"absolute top-1 right-1 h-2 w-2 bg-sky-500"}
-              ></div>
               <FilterIcon onClick={handleToggleFilters} />
             </div>
           </div>
@@ -95,7 +91,7 @@ export default function Gallery({ photos, filters, collection }) {
       )}
 
       <div
-        className={`${toggleFilters ? "my-4 max-h-80" : "my-0 mb-4 max-h-0 overflow-hidden"} text-almost-white/90 duration-200`}
+        className={`${toggleFilters ? "my-4 max-h-96" : "my-0 mb-4 max-h-0 overflow-hidden"} text-almost-white/90 duration-200`}
       >
         {/* AND / OR FILTER MODE */}
 
@@ -105,7 +101,7 @@ export default function Gallery({ photos, filters, collection }) {
               type="button"
               onClick={() => setFilterMode("or")}
               aria-pressed={filterMode === "or"}
-              className={`px-2 py-1 text-sm duration-75 ${filterMode === "or" ? `${buttonStyles.active} active` : buttonStyles.default}`}
+              className={`px-3 py-1 text-sm duration-75 hover:cursor-pointer ${filterMode === "or" ? `${buttonStyles.active} active` : buttonStyles.default}`}
             >
               Match Any (OR)
             </button>
@@ -114,7 +110,7 @@ export default function Gallery({ photos, filters, collection }) {
               type="button"
               onClick={() => setFilterMode("and")}
               aria-pressed={filterMode === "and"}
-              className={`px-2 py-1 text-sm duration-75 ${
+              className={`px-3 py-1 text-sm duration-75 hover:cursor-pointer ${
                 filterMode === "and"
                   ? buttonStyles.active
                   : buttonStyles.default
@@ -122,39 +118,60 @@ export default function Gallery({ photos, filters, collection }) {
             >
               Match All (AND)
             </button>
-
+            <div className="flex flex-wrap gap-2">
+              {filters.map((filter) => (
+                <FilterDropdown
+                  key={filter.key}
+                  label={filter.label}
+                  options={filter.options}
+                  selected={selectedFilters[filter.key] ?? []}
+                  onToggle={(option) => handleFilterChange(filter.key, option)}
+                />
+              ))}
+            </div>
             <button className={"text-sm"} type="button" onClick={clearFilters}>
               Clear Filters
             </button>
           </div>
         )}
 
-        <hr className={"my-4 h-[1px] border-none bg-white/40"} />
+        {/*<hr className={"my-4 h-[1px] border-none bg-white/40"} />*/}
 
         {/* FILTER OPTIONS */}
 
-        <div className="flex flex-wrap gap-6">
-          {filters.map((filter) => (
-            <fieldset key={filter.key} className={"flex gap-2"}>
-              <legend className={"mb-0.5"}>{filter.label}</legend>
+        {/*<div className="flex flex-wrap gap-3">*/}
+        {/*  {filters.map((filter) => (*/}
+        {/*    <FilterDropdown*/}
+        {/*      key={filter.key}*/}
+        {/*      label={filter.label}*/}
+        {/*      options={filter.options}*/}
+        {/*      selected={selectedFilters[filter.key] ?? []}*/}
+        {/*      onToggle={(option) => handleFilterChange(filter.key, option)}*/}
+        {/*    />*/}
+        {/*  ))}*/}
+        {/*</div>*/}
+        {/*<div className="flex flex-wrap gap-6">*/}
+        {/*  {filters.map((filter) => (*/}
+        {/*    <fieldset key={filter.key} className={"flex gap-2"}>*/}
+        {/*      <legend className={"mb-0.5"}>{filter.label}</legend>*/}
 
-              {filter.options.map((option) => (
-                <button
-                  key={option}
-                  type="button"
-                  onClick={() => handleFilterChange(filter.key, option)}
-                  className={`px-2 py-1 text-sm duration-75 ${
-                    selectedFilters[filter.key]?.includes(option)
-                      ? buttonStyles.active
-                      : buttonStyles.default
-                  }`}
-                >
-                  {option}
-                </button>
-              ))}
-            </fieldset>
-          ))}
-        </div>
+        {/*      {filter.options.map((option) => (*/}
+        {/*        <button*/}
+        {/*          key={option}*/}
+        {/*          type="button"*/}
+        {/*          onClick={() => handleFilterChange(filter.key, option)}*/}
+        {/*          className={`px-2 py-1 text-sm duration-75 ${*/}
+        {/*            selectedFilters[filter.key]?.includes(option)*/}
+        {/*              ? buttonStyles.active*/}
+        {/*              : buttonStyles.default*/}
+        {/*          }`}*/}
+        {/*        >*/}
+        {/*          {option}*/}
+        {/*        </button>*/}
+        {/*      ))}*/}
+        {/*    </fieldset>*/}
+        {/*  ))}*/}
+        {/*</div>*/}
       </div>
       {/* ACTIVE FILTERS */}
 
@@ -199,6 +216,7 @@ export default function Gallery({ photos, filters, collection }) {
               title: photo.title,
               description: photo.description,
               location: photo.location,
+              region: photo.region,
               country: photo.country,
               locationUrl: photo.locationUrl,
               showExif: photo.showExif,

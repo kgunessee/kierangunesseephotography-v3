@@ -34,7 +34,6 @@ export default async function GalleryAllCategories() {
                 <Image
                   src={collection.coverImage.image.asset.url}
                   alt={collection.coverImage.alt || collection.title}
-
                   sizes="(max-width: 768px) 50vw, 33vw"
                   className="h-52 object-cover duration-200 group-hover:scale-[1.025]"
                 />

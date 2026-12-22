@@ -1,7 +1,7 @@
 import { defineType, defineField } from "sanity";
 
 const filterOptions = [
-  { title: "Object Type", value: "objectTypes" },
+  { title: "Features", value: "objectTypes" },
   { title: "Tags", value: "tags" },
   { title: "Location", value: "location" },
   { title: "Country", value: "country" },

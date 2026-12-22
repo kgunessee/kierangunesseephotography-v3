@@ -83,8 +83,11 @@ export default function PhotoInfo({ photo }) {
           {metadata.dateTaken && (
             <span>{formatDate(metadata.dateTaken)} // </span>
           )}
-          {photo.location && <span>{photo.location}, </span>}
-          {photo.country && <span>{photo.country}</span>}
+          <span>
+            {[photo.location, photo.region, photo.country]
+              .filter(Boolean)
+              .join(", ")}
+          </span>
         </p>
 
         {photo.locationUrl && (

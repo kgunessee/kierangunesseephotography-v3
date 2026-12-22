@@ -1,4 +1,5 @@
 import { defineType, defineField } from "sanity";
+import TagSelectInput from "../tools/TagSelectInput";
 
 export default defineType({
   name: "photograph",
@@ -108,21 +109,19 @@ export default defineType({
       type: "array",
       group: "organisation",
       of: [{ type: "string" }],
-      options: {
-        layout: "tags",
-      },
+      options: { sourceField: "tags" },
+      components: { input: TagSelectInput },
       validation: (Rule) => Rule.unique(),
     }),
     defineField({
       name: "objectTypes",
-      title: "Object Types",
-      description: "The subjects or objects depicted in the photograph.",
+      title: "Features",
+      description: "The subjects or features depicted in the photograph.",
       type: "array",
       group: "organisation",
       of: [{ type: "string" }],
-      options: {
-        layout: "tags",
-      },
+      options: { sourceField: "objectTypes" },
+      components: { input: TagSelectInput },
       validation: (Rule) => Rule.unique(),
     }),
 
@@ -231,6 +230,13 @@ export default defineType({
     defineField({
       name: "location",
       title: "Location Name",
+      type: "string",
+      group: "location",
+    }),
+    defineField({
+      name: "region",
+      title: "Area",
+      description: "The wider area, for example The Peak District.",
       type: "string",
       group: "location",
     }),

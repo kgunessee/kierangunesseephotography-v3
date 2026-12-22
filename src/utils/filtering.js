@@ -1,9 +1,29 @@
 import { getPhotoMetadata } from "./metadata";
 
+const focalLengthRanges = [
+  { label: "Up to 12mm", min: 0, max: 12 },
+  { label: "12-24mm", min: 12, max: 24 },
+  { label: "24-70mm", min: 24, max: 70 },
+  { label: "70-200mm", min: 70, max: 200 },
+  { label: "200-500mm", min: 200, max: 500 },
+  { label: "500mm+", min: 500, max: Infinity },
+];
+
+function getFocalLengthRanges(value) {
+  const mm = parseFloat(value);
+
+  if (!Number.isFinite(mm)) return [];
+
+  return focalLengthRanges
+    .filter((range) => mm >= range.min && mm <= range.max)
+    .map((range) => range.label);
+}
+
 export const filterLabels = {
-  objectTypes: "Object Type",
+  objectTypes: "Features",
   tags: "Tags",
   location: "Location",
+  region: "Area",
   country: "Country",
   dateTaken: "Date Taken",
 
@@ -35,7 +55,8 @@ export function getFilterValues(photo, filterKey) {
     // General information
     objectTypes: photo.objectTypes,
     tags: photo.tags,
-    location: photo.location,
+    location: photo.region,
+    region: photo.region,
     country: photo.country,
     dateTaken: year,
 
@@ -44,10 +65,9 @@ export function getFilterValues(photo, filterKey) {
 
     lens: metadata.lensModel,
 
-    focalLength:
-      astro.focalLength != null
-        ? `${astro.focalLength}mm`
-        : metadata.focalLength,
+    focalLength: getFocalLengthRanges(
+      astro.focalLength ?? metadata.focalLength,
+    ),
 
     aperture:
       astro.focalRatio != null ? `ƒ/${astro.focalRatio}` : metadata.aperture,
@@ -93,14 +113,21 @@ export function generateFilterOptions(photos, configuredFilters = []) {
         const uniqueValues = [...new Set(allValues)];
 
         // Sort alphabetically or numerically.
-        uniqueValues.sort((a, b) =>
-          filterKey === "dateTaken"
-            ? Number(b) - Number(a)
-            : a.localeCompare(b, "en-GB", {
-                numeric: true,
-                sensitivity: "base",
-              }),
-        );
+        uniqueValues.sort((a, b) => {
+          if (filterKey === "dateTaken") return Number(b) - Number(a);
+
+          if (filterKey === "focalLength") {
+            const index = (label) =>
+              focalLengthRanges.findIndex((range) => range.label === label);
+
+            return index(a) - index(b);
+          }
+
+          return a.localeCompare(b, "en-GB", {
+            numeric: true,
+            sensitivity: "base",
+          });
+        });
 
         return {
           key: filterKey,
@@ -162,6 +189,7 @@ export function matchesSearch(photo, search = "") {
     photo.title,
     photo.description,
     photo.location,
+    photo.region,
     photo.country,
     metadata.dateTaken,
 
