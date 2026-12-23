@@ -42,7 +42,6 @@ export default function PhotoInfo({ photo }) {
   // Astrophotography metadata
 
   const astroSettings = [
-    ["Catalogue IDs", astro.catalogueIds?.join(", ")],
     ["Constellation", astro.constellation],
     ["Colour Palette", astro.colourPalette],
     ["Camera Type", astro.cameraType],
@@ -88,6 +87,7 @@ export default function PhotoInfo({ photo }) {
               .filter(Boolean)
               .join(", ")}
           </span>
+          {astro.catalogueIds && astro.catalogueIds?.join(", ")}
         </p>
 
         {photo.locationUrl && (

@@ -6,8 +6,8 @@ import { Button, Card, Flex, Stack, Text } from "@sanity/ui";
 import { Autocomplete } from "@sanity/ui/autocomplete";
 
 export default function TagSelectInput(props) {
-  const { value = [], onChange, schemaType, id, readOnly } = props;
-  const field = schemaType.options.sourceField;
+  const { value = [], onChange, path, id, readOnly } = props;
+  const field = path.join(".");
 
   const client = useClient({ apiVersion: "2025-02-19" });
   const [existing, setExisting] = useState([]);

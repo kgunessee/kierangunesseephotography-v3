@@ -25,6 +25,7 @@ export default function Home() {
           }
         ></div>
         <HomepageNavbar />
+
         <div
           className={
             "absolute inset-0 z-10 flex flex-col items-center justify-center gap-8"

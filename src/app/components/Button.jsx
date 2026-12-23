@@ -11,6 +11,8 @@ export default function Button({
     primary: "py-2 px-3 hover:cursor-pointer duration-[50ms] hover:bg-white/10",
     secondary:
       "hover:cursor-pointer hover:bg-white/10 border-[1px] border-white/40",
+    mobNav:
+      "hover:cursor-pointer duration-75 hover:bg-white/10 text-2xl px-3 py-1.5",
   };
 
   return (

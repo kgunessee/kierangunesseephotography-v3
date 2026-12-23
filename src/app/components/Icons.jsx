@@ -210,3 +210,23 @@ export function LocationIcon() {
     </svg>
   );
 }
+
+export function BurgerMenuIcon({ styleTop, styleBottom, handleMobileNavOpen }) {
+  return (
+    <button
+      title="Open menu"
+      aria-label="Open menu"
+      className={
+        "relative z-99 mr-4 aspect-square h-full hover:cursor-pointer md:hidden"
+      }
+      onClick={handleMobileNavOpen}
+    >
+      <span
+        className={`bg-almost-white mb-1 block h-0.5 w-8 ${styleTop} transition-all duration-300 ease-in-out`}
+      ></span>
+      <span
+        className={`bg-almost-white mt-1 block h-0.5 w-8 ${styleBottom} transition-all duration-300 ease-in-out`}
+      ></span>
+    </button>
+  );
+}

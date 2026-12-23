@@ -91,12 +91,12 @@ export default function Gallery({ photos, filters, collection }) {
       )}
 
       <div
-        className={`${toggleFilters ? "my-4 max-h-96" : "my-0 mb-4 max-h-0 overflow-hidden"} text-almost-white/90 duration-200`}
+        className={`${toggleFilters ? "my-4 max-h-full md:max-h-96" : "my-0 mb-4 max-h-0 overflow-hidden"} text-almost-white/90 duration-200`}
       >
         {/* AND / OR FILTER MODE */}
 
         {collection.enableFilterMode !== false && filters.length > 0 && (
-          <div className="flex gap-2">
+          <div className="hidden flex-row gap-2 md:flex">
             <button
               type="button"
               onClick={() => setFilterMode("or")}
@@ -129,7 +129,13 @@ export default function Gallery({ photos, filters, collection }) {
                 />
               ))}
             </div>
-            <button className={"text-sm"} type="button" onClick={clearFilters}>
+            <button
+              className={
+                "border-[1px] border-white/40 px-3 text-sm duration-75 hover:cursor-pointer hover:bg-red-400/20"
+              }
+              type="button"
+              onClick={clearFilters}
+            >
               Clear Filters
             </button>
           </div>
@@ -137,7 +143,7 @@ export default function Gallery({ photos, filters, collection }) {
 
         {/*<hr className={"my-4 h-[1px] border-none bg-white/40"} />*/}
 
-        {/* FILTER OPTIONS */}
+        {/* MOBILE  FILTER OPTIONS */}
 
         {/*<div className="flex flex-wrap gap-3">*/}
         {/*  {filters.map((filter) => (*/}
@@ -150,28 +156,28 @@ export default function Gallery({ photos, filters, collection }) {
         {/*    />*/}
         {/*  ))}*/}
         {/*</div>*/}
-        {/*<div className="flex flex-wrap gap-6">*/}
-        {/*  {filters.map((filter) => (*/}
-        {/*    <fieldset key={filter.key} className={"flex gap-2"}>*/}
-        {/*      <legend className={"mb-0.5"}>{filter.label}</legend>*/}
+        <div className="flex flex-wrap gap-4 overflow-x-scroll md:hidden">
+          {filters.map((filter) => (
+            <fieldset key={filter.key} className={"flex gap-2"}>
+              <legend className={"mb-0.5 font-medium"}>{filter.label}</legend>
 
-        {/*      {filter.options.map((option) => (*/}
-        {/*        <button*/}
-        {/*          key={option}*/}
-        {/*          type="button"*/}
-        {/*          onClick={() => handleFilterChange(filter.key, option)}*/}
-        {/*          className={`px-2 py-1 text-sm duration-75 ${*/}
-        {/*            selectedFilters[filter.key]?.includes(option)*/}
-        {/*              ? buttonStyles.active*/}
-        {/*              : buttonStyles.default*/}
-        {/*          }`}*/}
-        {/*        >*/}
-        {/*          {option}*/}
-        {/*        </button>*/}
-        {/*      ))}*/}
-        {/*    </fieldset>*/}
-        {/*  ))}*/}
-        {/*</div>*/}
+              {filter.options.map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  onClick={() => handleFilterChange(filter.key, option)}
+                  className={`px-2 py-1 text-sm text-nowrap duration-75 ${
+                    selectedFilters[filter.key]?.includes(option)
+                      ? buttonStyles.active
+                      : buttonStyles.default
+                  }`}
+                >
+                  {option}
+                </button>
+              ))}
+            </fieldset>
+          ))}
+        </div>
       </div>
       {/* ACTIVE FILTERS */}
 
@@ -247,13 +253,13 @@ export default function Gallery({ photos, filters, collection }) {
 
                 <div
                   className={
-                    "absolute top-0 left-0 h-full w-full bg-linear-15 from-black/40 to-transparent to-60% opacity-0 duration-200 group-hover:opacity-100"
+                    "absolute top-0 left-0 h-full w-full bg-linear-15 from-black/60 to-transparent to-60% opacity-0 duration-200 group-hover:opacity-100"
                   }
                 ></div>
 
                 <h3
                   className={
-                    "absolute bottom-2 left-3 translate-y-2 text-lg opacity-0 duration-200 group-hover:translate-y-0 group-hover:opacity-100"
+                    "absolute bottom-2 left-3 translate-y-2 text-base opacity-0 duration-200 group-hover:translate-y-0 group-hover:opacity-100 md:text-lg"
                   }
                 >
                   {photo.title}

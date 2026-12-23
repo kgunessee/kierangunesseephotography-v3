@@ -5,6 +5,7 @@ import Button from "@/app/components/Button";
 import Link from "next/link";
 import GalleryDropdownButton from "@/app/components/GalleryDropdownButton";
 import { MainLogo } from "@/app/components/Icons";
+import MobileNavbar from "@/app/components/MobileNav";
 
 export default function Navbar() {
   const [border, setBorder] = useState(false);
@@ -27,16 +28,19 @@ export default function Navbar() {
         <MainLogo mobileWidth={"w-[175px]"} desktopWidth={"md:w-[250px]"} />
       </Link>
       <div className="flex w-fit items-center gap-4">
-        <button
-          onClick={handleBorder}
-          className={
-            "px-3 py-2 duration-[50ms] hover:cursor-pointer hover:bg-white/10"
-          }
-        >
-          {border ? "Border On" : "Border Off"}
-        </button>
-        <Button page={"/equipment"}>Equipment</Button>
-        <GalleryDropdownButton />
+        <div className="hidden w-fit items-center gap-4 md:flex">
+          <button
+            onClick={handleBorder}
+            className={
+              "px-3 py-2 duration-[50ms] hover:cursor-pointer hover:bg-white/10"
+            }
+          >
+            {border ? "Border On" : "Border Off"}
+          </button>
+          <Button page={"/equipment"}>Equipment</Button>
+          <GalleryDropdownButton />
+        </div>
+        <MobileNavbar />
       </div>
     </nav>
   );

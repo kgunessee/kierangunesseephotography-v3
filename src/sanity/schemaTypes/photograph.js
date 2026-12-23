@@ -1,5 +1,6 @@
 import { defineType, defineField } from "sanity";
 import TagSelectInput from "../tools/TagSelectInput";
+import SingleSelectInput from "../tools/SingleSelectInput";
 
 export default defineType({
   name: "photograph",
@@ -297,6 +298,7 @@ export default defineType({
           name: "constellation",
           title: "Constellation",
           type: "string",
+          components: { input: SingleSelectInput },
         }),
 
         defineField({
@@ -337,30 +339,35 @@ export default defineType({
           name: "camera",
           title: "Camera",
           type: "string",
+          components: { input: SingleSelectInput },
         }),
 
         defineField({
           name: "telescope",
           title: "Telescope / Lens",
           type: "string",
+          components: { input: SingleSelectInput },
         }),
 
         defineField({
           name: "mount",
           title: "Mount",
           type: "string",
+          components: { input: SingleSelectInput },
         }),
 
         defineField({
           name: "guideCamera",
           title: "Guide Camera",
           type: "string",
+          components: { input: SingleSelectInput },
         }),
 
         defineField({
           name: "guideScope",
           title: "Guide Scope",
           type: "string",
+          components: { input: SingleSelectInput },
         }),
 
         defineField({
@@ -383,9 +390,8 @@ export default defineType({
           title: "Filters Used",
           type: "array",
           of: [{ type: "string" }],
-          options: {
-            layout: "tags",
-          },
+          options: { sourceField: "astroMetadata.filters" },
+          components: { input: TagSelectInput },
           validation: (Rule) => Rule.unique(),
         }),
 
@@ -437,12 +443,14 @@ export default defineType({
           name: "acquisitionSoftware",
           title: "Acquisition Software",
           type: "string",
+          components: { input: SingleSelectInput },
         }),
 
         defineField({
           name: "processingSoftware",
           title: "Processing Software",
           type: "string",
+          components: { input: SingleSelectInput },
         }),
       ],
     }),

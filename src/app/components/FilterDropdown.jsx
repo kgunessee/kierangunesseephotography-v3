@@ -54,7 +54,7 @@ export default function FilterDropdown({
         role="listbox"
         aria-multiselectable="true"
         aria-label={label}
-        className={`bg-blue-black absolute top-full left-0 z-50 flex max-h-64 min-w-full flex-col gap-0.5 overflow-y-auto border-[1px] border-white/40 p-2 whitespace-nowrap transition-all duration-200 ease-in-out ${
+        className={`bg-almost-black absolute top-full left-0 z-50 flex max-h-64 min-w-full flex-col gap-0.5 overflow-y-auto border-[1px] border-white/40 p-2 whitespace-nowrap transition-all duration-200 ease-in-out ${
           open
             ? "visible translate-y-1 opacity-100"
             : "invisible translate-y-0 opacity-0"

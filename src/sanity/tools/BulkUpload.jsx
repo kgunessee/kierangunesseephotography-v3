@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useClient } from "sanity";
+import { astroDefaults } from "../astroDefaults";
 
 import {
   Box,
@@ -66,6 +67,7 @@ export default function BulkUpload() {
   const [dragging, setDragging] = useState(false);
   const [progress, setProgress] = useState(0);
   const [collectionError, setCollectionError] = useState("");
+  const [isAstro, setIsAstro] = useState(false);
 
   // Fetch existing collections
   useEffect(() => {
@@ -216,6 +218,7 @@ export default function BulkUpload() {
             showExif: true,
             manualExif: buildManualExif(asset.metadata),
             dateTaken: asset.metadata?.exif?.DateTimeOriginal?.slice(0, 10),
+            ...(isAstro && { astroMetadata: astroDefaults }),
             featured: false,
           });
 
@@ -360,6 +363,21 @@ export default function BulkUpload() {
                 <Text size={1}>
                   <label htmlFor="create-drafts">
                     Create as drafts for review
+                  </label>
+                </Text>
+              </Flex>
+
+              <Flex align="center" gap={3}>
+                <Checkbox
+                  id="astro-defaults"
+                  checked={isAstro}
+                  disabled={uploading}
+                  onChange={(event) => setIsAstro(event.target.checked)}
+                />
+
+                <Text size={1}>
+                  <label htmlFor="astro-defaults">
+                    Astrophotography (add equipment details)
                   </label>
                 </Text>
               </Flex>
