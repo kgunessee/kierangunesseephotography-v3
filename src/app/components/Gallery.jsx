@@ -15,7 +15,6 @@ export default function Gallery({ photos, filters, collection }) {
 
   const [selectedFilters, setSelectedFilters] = useState({});
   const [search, setSearch] = useState("");
-  // const [toggleFilters, setToggleFilters] = useState(true);
   const [filtersOverride, setFiltersOverride] = useState(null);
 
   const isDesktop = useMediaQuery("(min-width: 768px)");
@@ -68,8 +67,12 @@ export default function Gallery({ photos, filters, collection }) {
             type="search"
             placeholder={
               collection.title === "Astro"
-                ? "Search by name, object or catalogue ID..."
-                : "Search by location, subject or name..."
+                ? isDesktop
+                  ? "Search by name, object or catalogue ID..."
+                  : "Search name, object, id..."
+                : isDesktop
+                  ? "Search by location, subject or name..."
+                  : "Search location, subject, name..."
             }
             aria-label="Search photographs"
             value={search}

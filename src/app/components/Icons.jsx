@@ -16,7 +16,7 @@ export default function ChevronRight(props) {
 export function MainLogo({ mobileWidth, desktopWidth }) {
   return (
     <svg
-      className={`ml-2 h-auto md:ml-0 ${mobileWidth} ${desktopWidth}`}
+      className={`h-auto ${mobileWidth} ${desktopWidth}`}
       xmlns="http://www.w3.org/2000/svg"
       xmlSpace="preserve"
       fillRule="evenodd"
@@ -217,7 +217,7 @@ export function BurgerMenuIcon({ styleTop, styleBottom, handleMobileNavOpen }) {
       title="Open menu"
       aria-label="Open menu"
       className={
-        "relative z-99 mr-4 aspect-square h-full hover:cursor-pointer md:hidden"
+        "relative z-99 aspect-square h-full hover:cursor-pointer md:hidden"
       }
       onClick={handleMobileNavOpen}
     >
