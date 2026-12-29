@@ -6,6 +6,7 @@ export default function Button({
   page,
   variant = "primary",
   uniqueStyle = "",
+  onClick = null,
 }) {
   const styles = {
     primary: "py-2 px-3 hover:cursor-pointer duration-[50ms] hover:bg-white/10",
@@ -16,7 +17,11 @@ export default function Button({
   };
 
   return (
-    <Link className={`${styles[variant]} ${uniqueStyle}`} href={page}>
+    <Link
+      onClick={onClick}
+      className={`${styles[variant]} ${uniqueStyle}`}
+      href={page}
+    >
       {children}
     </Link>
   );

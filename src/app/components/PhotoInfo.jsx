@@ -1,8 +1,10 @@
 import { formatIntegrationTime } from "@/utils/metadata";
 import { LocationIcon } from "@/app/components/Icons";
+import { useMediaQuery } from "@/utils/useMediaQuery";
 
 export default function PhotoInfo({ photo }) {
   if (!photo) return null;
+  const isDesktop = useMediaQuery("(min-width: 768px)");
 
   const metadata = photo.metadata ?? {};
   const astro = photo.astroMetadata ?? {};
@@ -97,7 +99,7 @@ export default function PhotoInfo({ photo }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <LocationIcon />
+            {isDesktop && <LocationIcon />}
           </a>
         )}
       </div>
@@ -138,7 +140,18 @@ export default function PhotoInfo({ photo }) {
 
       {/* Shared metadata */}
       <hr className={"my-4 h-[1px] border-none bg-white/40"} />
-      {photo.description && <p>{photo.description}</p>}
+      {photo.description && <p className={"mb-4"}>{photo.description}</p>}
+      {photo.locationUrl && !isDesktop && (
+        <a
+          className={"bg-white/10 px-2 py-1 hover:opacity-80"}
+          href={photo.locationUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View location
+        </a>
+      )}
+
       {/*{metadata.resolution && (*/}
       {/*  <p className={"mt-2 text-sm opacity-30"}>*/}
       {/*    Resolution: {metadata.resolution}*/}

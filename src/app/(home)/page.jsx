@@ -7,10 +7,10 @@ import GalleryAllCategories from "@/app/components/GalleryAllCategories";
 export const metadata = {
   title: "Photography",
   description:
-    "Browse photography collections by Kieran Gunessee, including landscapes, astrophotography, macro and more.",
+    "Browse gallery collections by Kieran Gunessee, including landscapes, astrophotography, macro and more.",
 
   alternates: {
-    canonical: "/photography",
+    canonical: "/gallery",
   },
 };
 
@@ -31,8 +31,11 @@ export default function Home() {
             "absolute inset-0 z-10 flex flex-col items-center justify-center gap-8"
           }
         >
-          <MainLogo mobileWidth={"w-[300px]"} desktopWidth={"md:w-[450px]"} />
-          <h2 className={"text-xl font-light"}>
+          <MainLogo
+            mobileWidth={"w-3/4 md:w-[300px]"}
+            desktopWidth={"md:w-[450px]"}
+          />
+          <h2 className={"px-6 text-center text-lg font-light md:text-xl"}>
             Astro, Landscape & Macro Photography based in the UK
           </h2>
           <Button

@@ -11,6 +11,7 @@ html {
 
 @theme {
   --color-blue-black: #21252d;
+  --color-blue-black-lighter: #2b2f38;
   --color-almost-black: #101010;
   --color-almost-white: #efefef;
   --color-light-blue: #92dce5;
@@ -19,12 +20,6 @@ html {
   --padding-desktopXPadding: 200px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
 
 @font-face {
   font-family: "Satoshi";
@@ -59,8 +54,8 @@ html {
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--almost-black);
+  color: var(--almost-white);
   font-family: "Satoshi", sans-serif;
 }
 

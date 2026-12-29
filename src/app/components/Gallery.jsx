@@ -8,14 +8,18 @@ import { getPhotoMetadata } from "@/utils/metadata";
 import { filterPhotos, toggleFilterValue } from "@/utils/filtering";
 import { ClearSearchIcon, FilterIcon } from "@/app/components/Icons";
 import FilterDropdown from "@/app/components/FilterDropdown";
+import { useMediaQuery } from "@/utils/useMediaQuery";
 
 export default function Gallery({ photos, filters, collection }) {
   // STATE
 
   const [selectedFilters, setSelectedFilters] = useState({});
   const [search, setSearch] = useState("");
-  const [toggleFilters, setToggleFilters] = useState(true);
+  // const [toggleFilters, setToggleFilters] = useState(true);
+  const [filtersOverride, setFiltersOverride] = useState(null);
 
+  const isDesktop = useMediaQuery("(min-width: 768px)");
+  const showFilters = filtersOverride ?? isDesktop;
   const [filterMode, setFilterMode] = useState(
     collection.defaultFilterMode || "and",
   );
@@ -44,7 +48,8 @@ export default function Gallery({ photos, filters, collection }) {
   };
 
   const handleToggleFilters = () => {
-    setToggleFilters((prev) => !prev);
+    // setToggleFilters((prev) => !prev);
+    setFiltersOverride(!showFilters);
   };
 
   const buttonStyles = {
@@ -91,7 +96,13 @@ export default function Gallery({ photos, filters, collection }) {
       )}
 
       <div
-        className={`${toggleFilters ? "my-4 max-h-full md:max-h-96" : "my-0 mb-4 max-h-0 overflow-hidden"} text-almost-white/90 duration-200`}
+        className={`${
+          filtersOverride === null
+            ? "my-0 mb-4 max-h-0 overflow-hidden md:my-4 md:max-h-96 md:overflow-visible"
+            : showFilters
+              ? "my-4 max-h-full md:max-h-96"
+              : "my-0 mb-4 max-h-0 overflow-hidden"
+        } text-almost-white/90 duration-200`}
       >
         {/* AND / OR FILTER MODE */}
 

@@ -5,7 +5,7 @@ import Button from "@/app/components/Button";
 import Link from "next/link";
 import GalleryDropdownButton from "@/app/components/GalleryDropdownButton";
 import { MainLogo } from "@/app/components/Icons";
-import MobileNavbar from "@/app/components/MobileNav";
+import { MobileNavbar } from "@/app/components/MobileNav";
 
 export default function Navbar() {
   const [border, setBorder] = useState(false);

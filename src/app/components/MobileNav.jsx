@@ -3,8 +3,9 @@
 import { useState, useEffect } from "react";
 import Button from "@/app/components/Button";
 import { BurgerMenuIcon } from "@/app/components/Icons";
+import { menuItems } from "@/app/components/MenuItems";
 
-export default function MobileNavbar() {
+export function MobileNavbar() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   useEffect(() => {
@@ -19,6 +20,10 @@ export default function MobileNavbar() {
 
   const handleMobileNavOpen = () => {
     setMobileNavOpen((prev) => !prev);
+  };
+
+  const closeMobileNav = () => {
+    if (mobileNavOpen) setMobileNavOpen(false);
   };
 
   return (
@@ -37,7 +42,7 @@ export default function MobileNavbar() {
         }
       />
       <nav
-        className={`text-almost-white bg-blue-black ease-out ${mobileNavOpen ? "pointer-events-auto translate-0 opacity-100" : "pointer-events-none translate-x-full opacity-0"} absolute top-0 left-0 flex h-dvh w-full justify-end p-6 duration-300 md:hidden`}
+        className={`text-almost-white bg-blue-black ease-out ${mobileNavOpen ? "pointer-events-auto translate-0 opacity-100" : "pointer-events-none translate-x-full opacity-0"} fixed top-0 left-0 flex h-dvh w-full justify-end p-6 duration-300 md:hidden`}
       >
         <div
           className={`relative flex w-fit translate-y-[100px] flex-col items-end justify-start gap-4 duration-300 ease-out ${
@@ -46,28 +51,32 @@ export default function MobileNavbar() {
               : "translate-x-[120px] opacity-0 delay-0"
           }`}
         >
-          <Button variant={"mobNav"} page={"/photography"}>
-            Gallery
-          </Button>
-          <Button variant={"mobNav"} page={"/locations"}>
-            Locations
-          </Button>
+          {menuItems.slice(0, 3).map((item) => {
+            return (
+              <Button
+                key={item}
+                onClick={closeMobileNav}
+                variant={"mobNav"}
+                page={`/${item.toLowerCase()}`}
+              >
+                {item}
+              </Button>
+            );
+          })}
           <hr className={"my-2 h-[1px] w-full border-none bg-white/40"} />
-          <Button variant={"mobNav"} page={"/landscape"}>
-            Landscape
-          </Button>
-          <Button variant={"mobNav"} page={"/water"}>
-            Water
-          </Button>
-          <Button variant={"mobNav"} page={"/astro"}>
-            Astro
-          </Button>
-          <Button variant={"mobNav"} page={"/macro"}>
-            Macro
-          </Button>
-          <Button variant={"mobNav"} page={"/woodland"}>
-            Woodland
-          </Button>
+
+          {menuItems.slice(3).map((item) => {
+            return (
+              <Button
+                key={item}
+                onClick={closeMobileNav}
+                variant={"mobNav"}
+                page={`/${item.toLowerCase()}`}
+              >
+                {item}
+              </Button>
+            );
+          })}
         </div>
       </nav>
     </section>

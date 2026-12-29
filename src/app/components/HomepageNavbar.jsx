@@ -1,5 +1,5 @@
 "use client";
-import MobileNavbar from "@/app/components/MobileNav";
+import { MobileNavbar } from "@/app/components/MobileNav";
 import Button from "@/app/components/Button";
 import GalleryDropdownButton from "@/app/components/GalleryDropdownButton";
 

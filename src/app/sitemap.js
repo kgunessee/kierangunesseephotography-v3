@@ -11,7 +11,7 @@ export default async function sitemap() {
     }
   `);
 
-  const staticPages = ["/", "/photography", "/locations"];
+  const staticPages = ["/", "/gallery", "/locations"];
 
   const collectionPages = collections.map(
     (collection) => `/${collection.slug}`,

@@ -8,10 +8,10 @@ export const revalidate = 300;
 export const metadata = {
   title: "Photography",
   description:
-    "Browse photography collections by Kieran Gunessee, including landscapes, astrophotography, macro and more.",
+    "Browse gallery collections by Kieran Gunessee, including landscapes, astrophotography, macro and more.",
 
   alternates: {
-    canonical: "/photography",
+    canonical: "/gallery",
   },
 };
 
@@ -19,12 +19,12 @@ export default async function GalleryAllCategories() {
   const collections = await sanityFetch(collectionsQuery);
 
   return (
-    <section className={"px-50"}>
+    <section className={"px-mobileXPadding md:px-desktopXPadding"}>
       <h1 className={"text-almost-white my-4 text-3xl"}>Gallery</h1>
 
       <div
         className={
-          "grid grid-cols-1 gap-4 pb-8 sm:grid-cols-2 md:grid-cols-3 md:gap-2 2xl:grid-cols-3"
+          "grid grid-cols-1 gap-2 pb-8 sm:grid-cols-2 md:grid-cols-3 2xl:grid-cols-3"
         }
       >
         {collections.map((collection) => (
@@ -35,7 +35,7 @@ export default async function GalleryAllCategories() {
                   src={collection.coverImage.image.asset.url}
                   alt={collection.coverImage.alt || collection.title}
                   sizes="(max-width: 768px) 50vw, 33vw"
-                  className="h-52 object-cover duration-200 group-hover:scale-[1.025]"
+                  className="h-32 object-cover duration-200 group-hover:scale-[1.025] md:h-52"
                 />
                 <div
                   className={

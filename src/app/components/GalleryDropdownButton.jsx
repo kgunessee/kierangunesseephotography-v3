@@ -1,6 +1,8 @@
 import DropdownItem from "@/app/components/DropdownItem";
 import ChevronRight from "@/app/components/Icons";
 import { useState, useEffect } from "react";
+import { menuItems } from "@/app/components/MenuItems";
+import Button from "@/app/components/Button";
 
 export default function GalleryDropdownButton() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
@@ -42,14 +44,22 @@ export default function GalleryDropdownButton() {
             : "invisible translate-y-0 opacity-0"
         } `}
       >
-        <DropdownItem src={"/photography"}>Gallery</DropdownItem>
-        <DropdownItem src={"/locations"}>Locations</DropdownItem>
-        <hr className={"my-2 bg-white/40"} />
-        <DropdownItem src={"/landscape"}>Landscape</DropdownItem>
-        <DropdownItem src={"/water"}>Water</DropdownItem>
-        <DropdownItem src={"/astro"}>Astro</DropdownItem>
-        <DropdownItem src={"/macro"}>Macro</DropdownItem>
-        <DropdownItem src={"/woodland"}>Woodland</DropdownItem>
+        {menuItems.slice(0, 2).map((item) => {
+          return (
+            <DropdownItem key={item} src={`/${item.toLowerCase()}`}>
+              {item}
+            </DropdownItem>
+          );
+        })}
+        <hr className={"my-2 h-[1px] w-full border-none bg-white/40"} />
+
+        {menuItems.slice(3).map((item) => {
+          return (
+            <DropdownItem key={item} src={`/${item.toLowerCase()}`}>
+              {item}
+            </DropdownItem>
+          );
+        })}
       </div>
     </div>
   );
