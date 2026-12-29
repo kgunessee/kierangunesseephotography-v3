@@ -23,7 +23,7 @@ export default function Navbar() {
   }, [border]);
 
   return (
-    <nav className="lg:px-desktopXPadding px-mobileXPadding bg-blue-black text-almost-white relative z-10 flex items-center justify-between border-b-[1px] border-white/20 py-4">
+    <nav className="lg:px-desktopXPadding md:px-tabletXPadding px-mobileXPadding bg-blue-black text-almost-white relative z-10 flex items-center justify-between border-b-[1px] border-white/20 py-4">
       <Link href="/" className="text-xl font-semibold">
         <MainLogo mobileWidth={"w-[175px]"} desktopWidth={"md:w-[250px]"} />
       </Link>

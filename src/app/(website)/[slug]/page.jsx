@@ -122,7 +122,7 @@ export default async function CollectionPage({ params }) {
 
   return (
     <section
-      className={`px-mobileXPadding lg:px-desktopXPadding bg-gradient-fromto-tr from-50% ${gradient} pb-4`}
+      className={`px-mobileXPadding md:px-tabletXPadding lg:px-desktopXPadding bg-gradient-fromto-tr from-50% ${gradient} pb-4`}
     >
       <h1 className={"text-almost-white mt-4 mb-2 text-3xl"}>
         {collection.title}

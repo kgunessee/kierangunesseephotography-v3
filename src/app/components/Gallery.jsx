@@ -17,10 +17,10 @@ export default function Gallery({ photos, filters, collection }) {
   const [search, setSearch] = useState("");
   const [filtersOverride, setFiltersOverride] = useState(null);
 
-  const isDesktop = useMediaQuery("(min-width: 768px)");
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
   const showFilters = filtersOverride ?? isDesktop;
   const [filterMode, setFilterMode] = useState(
-    collection.defaultFilterMode || "and",
+    collection.defaultFilterMode || "or",
   );
 
   // FILTER PHOTOGRAPHS

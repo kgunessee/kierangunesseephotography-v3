@@ -23,7 +23,7 @@ export default function Fancybox({ children }) {
               tpl: `
                 <button
                   type="button"
-                  class="f-button"
+                  class="f-button "
                   title="Photograph information"
                   aria-label="Photograph information"
                 >

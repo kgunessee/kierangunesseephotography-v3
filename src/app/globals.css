@@ -17,6 +17,7 @@ html {
   --color-light-blue: #92dce5;
   --color-grey-blue: #848fbd;
   --padding-mobileXPadding: 8px;
+  --padding-tabletXPadding: 30px;
   --padding-desktopXPadding: 200px;
 }
 
@@ -107,5 +108,8 @@ body.image-border-active .fancybox__container .f-panzoom__content {
 
 .fancybox__backdrop {
   background: var(--almost-black) !important;
+}
 
+.fancybox__container .f-carousel__toolbar {
+  mix-blend-mode: difference;
 }
