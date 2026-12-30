@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useBackToClose } from "@/utils/useBackToClose";
 import PhotoInfo from "./PhotoInfo";
 import { ClearSearchIcon } from "@/app/components/Icons";
 
@@ -35,6 +36,8 @@ export default function PhotoInfoModal({ photo, onClose }) {
       dialog.close();
     }, 250);
   };
+
+  useBackToClose(Boolean(photo), closeModal);
 
   return (
     <dialog

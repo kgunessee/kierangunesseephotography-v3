@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { Fancybox as NativeFancybox } from "@fancyapps/ui/dist/fancybox/";
+import { useBackToClose } from "@/utils/useBackToClose";
 import PhotoInfoModal from "@/app/components/PhotoModal";
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
 import ChevronRight from "@/app/components/Icons";
@@ -10,12 +11,20 @@ import ChevronRight from "@/app/components/Icons";
 export default function Fancybox({ children }) {
   const containerRef = useRef(null);
   const [selectedPhoto, setSelectedPhoto] = useState(null);
+  const [viewerOpen, setViewerOpen] = useState(false);
+
+  useBackToClose(viewerOpen, () => NativeFancybox.close());
+
   useEffect(() => {
     const container = containerRef.current;
 
     if (!container) return;
 
     NativeFancybox.bind(container, "[data-fancybox]", {
+      on: {
+        init: () => setViewerOpen(true),
+        close: () => setViewerOpen(false),
+      },
       Carousel: {
         Toolbar: {
           items: {

@@ -110,7 +110,7 @@ export default function Gallery({ photos, filters, collection }) {
         {/* AND / OR FILTER MODE */}
 
         {collection.enableFilterMode !== false && filters.length > 0 && (
-          <div className="hidden flex-row gap-2 md:flex">
+          <div className="hidden flex-row flex-wrap gap-2 md:flex">
             <button
               type="button"
               onClick={() => setFilterMode("or")}
@@ -132,17 +132,17 @@ export default function Gallery({ photos, filters, collection }) {
             >
               Match All (AND)
             </button>
-            <div className="flex flex-wrap gap-2">
-              {filters.map((filter) => (
-                <FilterDropdown
-                  key={filter.key}
-                  label={filter.label}
-                  options={filter.options}
-                  selected={selectedFilters[filter.key] ?? []}
-                  onToggle={(option) => handleFilterChange(filter.key, option)}
-                />
-              ))}
-            </div>
+
+            {filters.map((filter) => (
+              <FilterDropdown
+                key={filter.key}
+                label={filter.label}
+                options={filter.options}
+                selected={selectedFilters[filter.key] ?? []}
+                onToggle={(option) => handleFilterChange(filter.key, option)}
+              />
+            ))}
+
             <button
               className={
                 "border-[1px] border-white/40 px-3 text-sm duration-75 hover:cursor-pointer hover:bg-red-400/20"

@@ -107,7 +107,7 @@ export default async function CollectionPage({ params }) {
     astro: "to-indigo-700/[7%]",
     water: "to-sky-500/10",
     macro: "to-amber-600/[7%]",
-    woodland: "to-green-700/[10%]",
+    woodland: "to-green-800/[10%]",
   };
 
   const gradient = Object.entries(gradients).find(([key]) =>
@@ -122,11 +122,9 @@ export default async function CollectionPage({ params }) {
 
   return (
     <section
-      className={`px-mobileXPadding md:px-tabletXPadding lg:px-desktopXPadding bg-gradient-fromto-tr from-50% ${gradient} pb-4`}
+      className={`px-mobileXPadding md:px-tabletXPadding lg:px-desktopXPadding bg-linear-to-tr from-50% ${gradient} py-4`}
     >
-      <h1 className={"text-almost-white mt-4 mb-2 text-3xl"}>
-        {collection.title}
-      </h1>
+      <h1 className={"text-almost-white mb-2 text-3xl"}>{collection.title}</h1>
       <p className={"text-almost-white mb-4 text-xl font-light"}>
         {collection.description}
       </p>

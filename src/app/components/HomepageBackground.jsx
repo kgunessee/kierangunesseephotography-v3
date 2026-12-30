@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 
 const homepageImages = [
-  "/images/homepage/hp_Road_To_The_Mountain.webp",
+  "/images/homepage/Iceland_6.jpg",
   "/images/homepage/hp_Andromeda.webp",
   "/images/homepage/hp_Iceland_5.webp",
   "/images/homepage/hp_Iceland_12.webp",

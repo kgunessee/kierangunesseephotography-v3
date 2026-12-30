@@ -3,10 +3,14 @@
 import { useState, useEffect } from "react";
 import Button from "@/app/components/Button";
 import { BurgerMenuIcon } from "@/app/components/Icons";
+import { useBackToClose } from "@/utils/useBackToClose";
 import { menuItems } from "@/app/components/MenuItems";
 
 export function MobileNavbar() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const prepareForLink = useBackToClose(mobileNavOpen, () =>
+    setMobileNavOpen(false),
+  );
 
   useEffect(() => {
     if (!mobileNavOpen) return;
@@ -23,7 +27,8 @@ export function MobileNavbar() {
   };
 
   const closeMobileNav = () => {
-    if (mobileNavOpen) setMobileNavOpen(false);
+    prepareForLink();
+    setMobileNavOpen(false);
   };
 
   return (
@@ -56,6 +61,7 @@ export function MobileNavbar() {
               <Button
                 key={item}
                 onClick={closeMobileNav}
+                replace
                 variant={"mobNav"}
                 page={`/${item.toLowerCase()}`}
               >
@@ -70,6 +76,7 @@ export function MobileNavbar() {
               <Button
                 key={item}
                 onClick={closeMobileNav}
+                replace
                 variant={"mobNav"}
                 page={`/${item.toLowerCase()}`}
               >
