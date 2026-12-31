@@ -96,6 +96,21 @@ export default function Fancybox({ children }) {
         Thumbs: {
           showOnStart: isDesktop,
         },
+        // On mobile, tapping the photo hides or shows the buttons
+        // instead of zooming in
+        ...(!isDesktop && {
+          Zoomable: {
+            Panzoom: {
+              clickAction: () => {
+                NativeFancybox.getInstance()
+                  ?.getContainer()
+                  ?.classList.toggle("ui-hidden");
+
+                return false;
+              },
+            },
+          },
+        }),
       },
     });
 

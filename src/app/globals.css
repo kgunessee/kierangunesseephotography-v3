@@ -114,6 +114,17 @@ body.image-border-active .fancybox__container .f-panzoom__content {
 /*  mix-blend-mode: difference;*/
 /*}*/
 
+/* Tap a photo on mobile to hide the buttons */
+.fancybox__container :is(.f-carousel__toolbar, .f-button.is-arrow, .f-thumbs) {
+  transition: opacity 150ms ease;
+}
+
+.fancybox__container.ui-hidden
+:is(.f-carousel__toolbar, .f-button.is-arrow, .f-thumbs) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 /* Heavy effects, so desktop only */
 @media (min-width: 1024px) {
   .photo-info-modal::backdrop {
