@@ -85,7 +85,7 @@ body.image-border-active .fancybox__container .f-panzoom__content {
 .photo-info-modal::backdrop {
   opacity: 0;
   transition: opacity 250ms ease;
-  backdrop-filter: blur(7px);
+  /*backdrop-filter: blur(7px);*/
 }
 
 .photo-info-modal.active::backdrop {
@@ -110,6 +110,17 @@ body.image-border-active .fancybox__container .f-panzoom__content {
   background: var(--almost-black) !important;
 }
 
-.fancybox__container .f-carousel__toolbar {
-  mix-blend-mode: difference;
+/*.fancybox__container .f-carousel__toolbar {*/
+/*  mix-blend-mode: difference;*/
+/*}*/
+
+/* Heavy effects, so desktop only */
+@media (min-width: 1024px) {
+  .photo-info-modal::backdrop {
+    backdrop-filter: blur(7px);
+  }
+
+  .fancybox__container .f-carousel__toolbar {
+    mix-blend-mode: difference;
+  }
 }

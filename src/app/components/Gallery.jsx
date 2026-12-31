@@ -1,12 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { Image } from "next-sanity/image";
-import Fancybox from "@/app/components/Fancybox";
-import { fullSizeImageUrl } from "@/sanity/lib/image";
-import { getPhotoMetadata } from "@/utils/metadata";
+import { useMemo, useState } from "react";
 import { filterPhotos, toggleFilterValue } from "@/utils/filtering";
 import { ClearSearchIcon, FilterIcon } from "@/app/components/Icons";
+import PhotoGrid from "@/app/components/PhotoGrid";
 import FilterDropdown from "@/app/components/FilterDropdown";
 import { useMediaQuery } from "@/utils/useMediaQuery";
 
@@ -25,11 +22,10 @@ export default function Gallery({ photos, filters, collection }) {
 
   // FILTER PHOTOGRAPHS
 
-  const filteredPhotos = filterPhotos(photos, {
-    selectedFilters,
-    search,
-    mode: filterMode,
-  });
+  const filteredPhotos = useMemo(
+    () => filterPhotos(photos, { selectedFilters, search, mode: filterMode }),
+    [photos, selectedFilters, search, filterMode],
+  );
 
   // HANDLE FILTER SELECTION
 
@@ -105,7 +101,7 @@ export default function Gallery({ photos, filters, collection }) {
             : showFilters
               ? "my-4 max-h-full md:max-h-96"
               : "my-0 mb-4 max-h-0 overflow-hidden"
-        } text-almost-white/90 duration-200`}
+        } text-almost-white/90 md:duration-200`}
       >
         {/* AND / OR FILTER MODE */}
 
@@ -223,66 +219,11 @@ export default function Gallery({ photos, filters, collection }) {
 
       {/* PHOTOGRAPH GRID */}
 
-      <Fancybox>
-        <div
-          className={
-            "grid grid-cols-3 gap-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
-          }
-        >
-          {filteredPhotos.map((photo) => {
-            const metadata = getPhotoMetadata(photo);
-
-            const photoInfo = {
-              title: photo.title,
-              description: photo.description,
-              location: photo.location,
-              region: photo.region,
-              country: photo.country,
-              locationUrl: photo.locationUrl,
-              showExif: photo.showExif,
-              objectTypes: photo.objectTypes,
-              astroMetadata: photo.astroMetadata,
-              metadata,
-            };
-
-            return (
-              <a
-                key={photo._id}
-                href={fullSizeImageUrl(photo.image)}
-                data-fancybox={collection.slug.current}
-                data-photo={JSON.stringify(photoInfo)}
-                data-download-src={`${photo.image.asset.url}?dl=`}
-                className="gallery-image group relative aspect-square"
-              >
-                <Image
-                  src={photo.image.asset.url}
-                  alt={photo.alt || photo.title}
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                  className="h-full w-full object-cover"
-                  placeholder={
-                    photo.image.asset.metadata.lqip ? "blur" : "empty"
-                  }
-                  blurDataURL={photo.image.asset.metadata.lqip}
-                />
-
-                <div
-                  className={
-                    "absolute top-0 left-0 h-full w-full bg-linear-15 from-black/60 to-transparent to-60% opacity-0 duration-200 group-hover:opacity-100"
-                  }
-                ></div>
-
-                <h3
-                  className={
-                    "absolute bottom-2 left-3 translate-y-2 text-base opacity-0 duration-200 group-hover:translate-y-0 group-hover:opacity-100 md:text-lg"
-                  }
-                >
-                  {photo.title}
-                </h3>
-              </a>
-            );
-          })}
-        </div>
-      </Fancybox>
+      <PhotoGrid
+        photos={filteredPhotos}
+        slug={collection.slug.current}
+        isDesktop={isDesktop}
+      />
     </section>
   );
 }

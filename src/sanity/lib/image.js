@@ -28,9 +28,9 @@ export function galleryImageUrl(image, width = 1600) {
     .url();
 }
 
-export function fullSizeImageUrl(image) {
+export function fullSizeImageUrl(image, width = 3840) {
   return urlFor(image.asset)
-    .width(3840)
+    .width(width)
     .quality(95)
     .fit("max")
     .auto("format")
