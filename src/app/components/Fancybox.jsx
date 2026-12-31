@@ -4,14 +4,16 @@ import { useEffect, useRef, useState } from "react";
 
 import { Fancybox as NativeFancybox } from "@fancyapps/ui/dist/fancybox/";
 import { useBackToClose } from "@/utils/useBackToClose";
+import { toggleImageBorder } from "@/utils/useImageBorder";
 import PhotoInfoModal from "@/app/components/PhotoModal";
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
-import ChevronRight from "@/app/components/Icons";
+import { useMediaQuery } from "@/utils/useMediaQuery";
 
 export default function Fancybox({ children }) {
   const containerRef = useRef(null);
   const [selectedPhoto, setSelectedPhoto] = useState(null);
   const [viewerOpen, setViewerOpen] = useState(false);
+  const isDesktop = useMediaQuery("(min-width: 1024px)");
 
   useBackToClose(viewerOpen, () => NativeFancybox.close());
 
@@ -28,6 +30,24 @@ export default function Fancybox({ children }) {
       Carousel: {
         Toolbar: {
           items: {
+            border: {
+              tpl: `
+                <button
+                  type="button"
+                  class="f-button"
+                  title="Toggle border"
+                  aria-label="Toggle border"
+                >
+                  <svg viewBox="0 0 24 24">
+                    <rect x="3" y="3" width="18" height="18"/>
+                    <rect x="7" y="7" width="10" height="10"/>
+                  </svg>
+                </button>
+              `,
+
+              click: () => toggleImageBorder(),
+            },
+
             info: {
               tpl: `
                 <button
@@ -63,8 +83,18 @@ export default function Fancybox({ children }) {
           display: {
             left: [],
             middle: [],
-            right: ["info", "toggle1to1", "thumbs", "download", "close"],
+            right: [
+              "info",
+              "border",
+              "toggle1to1",
+              "thumbs",
+              "download",
+              "close",
+            ],
           },
+        },
+        Thumbs: {
+          showOnStart: isDesktop,
         },
       },
     });
@@ -72,7 +102,7 @@ export default function Fancybox({ children }) {
     return () => {
       NativeFancybox.unbind(container, "[data-fancybox]");
     };
-  }, []);
+  }, [isDesktop]);
 
   return (
     <>
