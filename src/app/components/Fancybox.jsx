@@ -9,6 +9,10 @@ import PhotoInfoModal from "@/app/components/PhotoModal";
 import "@fancyapps/ui/dist/fancybox/fancybox.css";
 import { useMediaQuery } from "@/utils/useMediaQuery";
 
+const toggleButtons = () => {
+  NativeFancybox.getInstance()?.getContainer()?.classList.toggle("ui-hidden");
+};
+
 export default function Fancybox({ children }) {
   const containerRef = useRef(null);
   const [selectedPhoto, setSelectedPhoto] = useState(null);
@@ -26,7 +30,11 @@ export default function Fancybox({ children }) {
       on: {
         init: () => setViewerOpen(true),
         close: () => setViewerOpen(false),
+        backdropClick: () => {
+          if (!isDesktop) toggleButtons();
+        },
       },
+      backdropClick: isDesktop ? "close" : false,
       Carousel: {
         Toolbar: {
           items: {
@@ -102,9 +110,7 @@ export default function Fancybox({ children }) {
           Zoomable: {
             Panzoom: {
               clickAction: () => {
-                NativeFancybox.getInstance()
-                  ?.getContainer()
-                  ?.classList.toggle("ui-hidden");
+                toggleButtons();
 
                 return false;
               },
